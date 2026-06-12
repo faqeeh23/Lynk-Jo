@@ -1,0 +1,17 @@
+fastapi
+uvicorn[standard]
+python-multipart
+httpx
+pydantic-settings
+Pillow
+numpy
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+torchvision
+faiss-cpu
+open_clip_torch
+ftfy
+regex
+ultralytics
+firebase-admin
+python-dotenv

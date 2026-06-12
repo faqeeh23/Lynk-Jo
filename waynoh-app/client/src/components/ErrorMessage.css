@@ -1,0 +1,73 @@
+.error-message {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-6);
+    text-align: center;
+    gap: var(--space-4);
+    border-radius: var(--radius-lg);
+    background: var(--color-error-light);
+    border: 1px solid var(--color-error);
+    max-width: 400px;
+    margin: var(--space-8) auto;
+}
+
+.error-message--warning {
+    background: var(--color-warning-light);
+    border-color: var(--color-warning);
+}
+
+.error-message--warning .error-message__icon {
+    color: var(--color-warning);
+}
+
+.error-message--network {
+    background: var(--color-info-light);
+    border-color: var(--color-info);
+}
+
+.error-message--network .error-message__icon {
+    color: var(--color-info);
+}
+
+.error-message__icon {
+    font-size: 2.5rem;
+    color: var(--color-error);
+    opacity: 0.9;
+}
+
+.error-message__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.error-message__text {
+    font-size: var(--font-size-base);
+    color: var(--text-primary);
+    margin: 0;
+    font-weight: var(--font-weight-medium);
+}
+
+.error-message__retry {
+    margin-top: var(--space-2);
+}
+
+/* Inline variant for smaller error displays */
+.error-message--inline {
+    flex-direction: row;
+    padding: var(--space-3) var(--space-4);
+    max-width: none;
+    margin: var(--space-2) 0;
+}
+
+.error-message--inline .error-message__icon {
+    font-size: 1.25rem;
+}
+
+.error-message--inline .error-message__content {
+    flex-direction: row;
+    align-items: center;
+}

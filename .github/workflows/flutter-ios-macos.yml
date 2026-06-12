@@ -1,0 +1,135 @@
+# بناء تطبيق iOS على سيرفرات GitHub (macOS) — لا حاجة لجهاز Mac محلي للتحقق من البناء.
+# للرفع إلى TestFlight/App Store Connect استخدم job "release" بعد إضافة الأسرار (انظر الأسفل).
+name: Flutter iOS (macOS runner)
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_release:
+        description: "تشغيل job التوقيع والـ IPA (يتطلب أسرار التوقيع)"
+        required: false
+        default: false
+        type: boolean
+  push:
+    branches: [main]
+    paths:
+      - "waynoh-app/flutter_app/**"
+      - ".github/workflows/flutter-ios-macos.yml"
+  pull_request:
+    paths:
+      - "waynoh-app/flutter_app/**"
+      - ".github/workflows/flutter-ios-macos.yml"
+
+concurrency:
+  group: flutter-ios-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  actions: write # مطلوب لرفع الـ IPA كـ artifact
+
+env:
+  FLUTTER_PROJECT: waynoh-app/flutter_app
+
+jobs:
+  # يتحقق أن المشروع يُبنى على iOS بدون توقيع (مناسب لـ CI ولا يحتاج شهادات Apple).
+  build_verify:
+    name: Build iOS (no code signing)
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: ${{ env.FLUTTER_PROJECT }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subos/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Flutter pub get
+        run: flutter pub get
+
+      - name: CocoaPods (iOS)
+        run: |
+          cd ios
+          pod install
+
+      - name: Flutter analyze
+        run: flutter analyze
+
+      - name: Build iOS release (no codesign)
+        run: flutter build ios --release --no-codesign
+
+  # اختياري: بناء IPA موقّع عند workflow_dispatch + run_release=true + وجود أسرار التوقيع.
+  # أضف في GitHub → Settings → Secrets and variables → Actions:
+  #   IOS_BUILD_CERTIFICATE_BASE64  = محتوى .p12 مشفّر base64
+  #   IOS_BUILD_CERTIFICATE_PASSWORD  = كلمة مرور الـ p12
+  #   IOS_PROVISIONING_PROFILE_BASE64 = ملف .mobileprovision مشفّر base64 (توزيع App Store لـ com.waynoh.app)
+  #   KEYCHAIN_PASSWORD               = كلمة مرور مؤقتة لسلسلة المفاتيح (أي نص قوي عشوائي)
+  release:
+    name: Build IPA (signed)
+    runs-on: macos-latest
+    needs: build_verify
+    if: github.event_name == 'workflow_dispatch' && inputs.run_release == true
+    defaults:
+      run:
+        working-directory: ${{ env.FLUTTER_PROJECT }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subos/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Check signing secrets
+        run: |
+          test -n "${{ secrets.IOS_BUILD_CERTIFICATE_BASE64 }}" || { echo "Missing IOS_BUILD_CERTIFICATE_BASE64"; exit 1; }
+          test -n "${{ secrets.IOS_BUILD_CERTIFICATE_PASSWORD }}" || { echo "Missing IOS_BUILD_CERTIFICATE_PASSWORD"; exit 1; }
+          test -n "${{ secrets.IOS_PROVISIONING_PROFILE_BASE64 }}" || { echo "Missing IOS_PROVISIONING_PROFILE_BASE64"; exit 1; }
+          test -n "${{ secrets.KEYCHAIN_PASSWORD }}" || { echo "Missing KEYCHAIN_PASSWORD"; exit 1; }
+
+      - name: Import code signing certificates
+        uses: Apple-Actions/import-codesign-certs@v3
+        with:
+          p12-file-base64: ${{ secrets.IOS_BUILD_CERTIFICATE_BASE64 }}
+          p12-password: ${{ secrets.IOS_BUILD_CERTIFICATE_PASSWORD }}
+          create-keychain: true
+          keychain-password: ${{ secrets.KEYCHAIN_PASSWORD }}
+
+      - name: Install provisioning profile
+        env:
+          PROFILE_BASE64: ${{ secrets.IOS_PROVISIONING_PROFILE_BASE64 }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
+          echo "$PROFILE_BASE64" | base64 --decode > /tmp/profile.mobileprovision
+          security cms -D -i /tmp/profile.mobileprovision > /tmp/profile.plist
+          PROFILE_UUID=$(/usr/libexec/PlistBuddy -c 'Print UUID' /tmp/profile.plist)
+          cp /tmp/profile.mobileprovision "$HOME/Library/MobileDevice/Provisioning Profiles/${PROFILE_UUID}.mobileprovision"
+
+      - name: Flutter pub get
+        run: flutter pub get
+
+      - name: CocoaPods
+        run: |
+          cd ios
+          pod install
+
+      - name: Build IPA
+        run: flutter build ipa --release --export-method app-store
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: lynk-ios-ipa
+          path: waynoh-app/flutter_app/build/ios/ipa/*.ipa
+          if-no-files-found: error
+          retention-days: 14

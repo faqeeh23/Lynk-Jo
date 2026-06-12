@@ -1,0 +1,322 @@
+.signup-web-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f8fafc;
+    direction: rtl;
+    padding: 10px;
+}
+
+.signup-split-layout {
+    display: flex;
+    width: 100%;
+    max-width: 950px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    max-height: 95vh;
+}
+
+.signup-main-section {
+    flex: 1.2;
+    padding: 15px 40px;
+    display: flex;
+    align-items: center;
+}
+
+.signup-form-box {
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+    padding: 0 10px;
+    /* Prevent edge touching on small screens */
+}
+
+/* اللوجو أكبر */
+.signup-mini-logo {
+    display: block;
+    margin: 0 auto 10px;
+    width: 85px;
+}
+
+.signup-header-text {
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+/* جعل "إنشاء حساب جديد" Bold أكثر (عريض جداً) */
+.signup-header-text h1 {
+    font-size: 24px;
+    color: #1e293b;
+    margin-bottom: 4px;
+    font-weight: 900;
+    /* زيادة سماكة الخط لأقصى درجة */
+}
+
+.signup-header-text p {
+    font-size: 14px;
+    color: #64748b;
+    margin: 0;
+}
+
+/* تأثير الـ Hold والتفاعل لزر جوجل */
+.google-signup-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 11px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    margin-bottom: 12px;
+    transition: all 0.2s ease-in-out;
+    font-size: 14px;
+}
+
+.google-signup-btn:hover {
+    background-color: #f8fafc;
+    border-color: #cbd5e1;
+}
+
+.google-signup-btn:active {
+    transform: scale(0.98);
+    /* تأثير الضغط (Hold) */
+    background-color: #f1f5f9;
+}
+
+.signup-separator {
+    text-align: center;
+    margin: 12px 0;
+    position: relative;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.signup-separator::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: #e2e8f0;
+}
+
+.signup-separator span {
+    background: white;
+    padding: 0 10px;
+    position: relative;
+    z-index: 2;
+}
+
+.input-row-flex {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.input-field {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    text-align: right;
+}
+
+.input-field label {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: #475569;
+}
+
+.input-field input,
+.input-field select {
+    padding: 11px 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    outline: none;
+    background: #fcfdfe;
+    font-size: 14px;
+}
+
+.input-field .password-field-wrap .password-field-input {
+    padding: 11px 12px;
+    padding-inline-end: 2.75rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    outline: none;
+    background: #fcfdfe;
+    font-size: 14px;
+}
+
+.input-field .password-field-wrap .password-field-input:focus {
+    border-color: #202644;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(32, 38, 68, 0.12);
+}
+
+/* زر إنشاء الحساب عريض وبارز */
+.signup-page__submit {
+    width: 100%;
+    padding: 15px;
+    background-color: #202644;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: 800;
+    /* خط عريض جداً للزر */
+    cursor: pointer;
+    margin-top: 15px;
+    transition: 0.3s;
+}
+
+.signup-page__submit:hover {
+    background-color: #151a2e;
+    box-shadow: 0 5px 15px rgba(32, 38, 68, 0.3);
+}
+
+.signup-page__submit:active {
+    transform: scale(0.99);
+}
+
+.signup-visual-section {
+    flex: 1;
+    background: url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1000') center/cover;
+}
+
+.visual-overlay {
+    height: 100%;
+    background: rgba(32, 38, 68, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    padding: 30px;
+    text-align: center;
+}
+
+.visual-overlay h2,
+.overlay-content h2 {
+    color: #ffffff !important;
+    font-size: 1.75rem;
+    font-weight: 800;
+    line-height: 1.5;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.signup-page__error {
+    color: #ef4444;
+    font-size: 13px;
+    margin-top: 8px;
+    text-align: center;
+}
+
+.signup-page__success {
+    color: #10b981;
+    font-size: 13px;
+    margin-top: 8px;
+    text-align: center;
+}
+
+@media (max-width: 850px) {
+    .signup-visual-section {
+        display: none;
+    }
+
+    .signup-split-layout {
+        max-width: 100%;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .signup-main-section {
+        padding: 20px 15px;
+    }
+
+    .input-row-flex {
+        flex-direction: column;
+        gap: 8px;
+    }
+}
+
+/* Small Mobile Devices */
+@media (max-width: 480px) {
+    .signup-web-container {
+        padding: 0;
+        min-height: 100dvh;
+        /* Dynamic viewport height for mobile browsers */
+    }
+
+    .signup-split-layout {
+        border-radius: 0;
+        max-height: none;
+        /* Allow full scroll on mobile */
+        min-height: 100dvh;
+    }
+
+    .signup-main-section {
+        padding: 15px 12px;
+        align-items: flex-start;
+        padding-top: 30px;
+    }
+
+    .signup-form-box {
+        max-width: 100%;
+        padding: 0 8px;
+    }
+
+    .signup-mini-logo {
+        width: 70px;
+        margin-bottom: 8px;
+    }
+
+    .signup-header-text h1 {
+        font-size: 20px;
+    }
+
+    .signup-header-text p {
+        font-size: 13px;
+    }
+
+    .google-signup-btn {
+        padding: 12px;
+        font-size: 13px;
+    }
+
+    .input-field label {
+        font-size: 12px;
+    }
+
+    .input-field input,
+    .input-field select {
+        padding: 10px;
+        font-size: 14px;
+        border-radius: 10px;
+    }
+
+    .input-field .password-field-wrap .password-field-input {
+        padding: 10px;
+        padding-inline-end: 2.6rem;
+        font-size: 14px;
+        border-radius: 10px;
+    }
+
+    .signup-page__submit {
+        padding: 14px;
+        font-size: 15px;
+        margin-top: 12px;
+        margin-bottom: 20px;
+        /* Space at bottom for iOS safe area */
+    }
+
+    .signup-separator {
+        margin: 10px 0;
+    }
+}

@@ -1,0 +1,74 @@
+# Deploy backend-api to a self-hosted VPS over SSH when backend code changes.
+#
+# First-time server setup:
+#   1) git clone <your-repo-url> on the VPS (e.g. /opt/waslah/WASLAH)
+#   2) Keep docker-compose + runtime secrets under e.g. /root/waynoh-app (VPS_DOCKER_DIR)
+#   3) This workflow rsyncs waynoh-app/backend-api/ -> VPS_BACKEND_DIR (excludes .env in source)
+#   4) Preserves server .env: rsync does not delete VPS_BACKEND_DIR/.env if only syncing from clone
+#
+# GitHub repo Settings -> Secrets and variables -> Actions:
+#   Secrets:  VPS_HOST, VPS_USER, VPS_SSH_KEY (private key PEM)
+#   Variables: VPS_REPO_DIR, VPS_BACKEND_DIR, VPS_DOCKER_DIR
+#
+# Example variables:
+#   VPS_REPO_DIR=/opt/waslah/WASLAH
+#   VPS_BACKEND_DIR=/root/waynoh-app/backend
+#   VPS_DOCKER_DIR=/root/waynoh-app
+
+name: Deploy backend to VPS
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+    paths:
+      - 'waynoh-app/backend-api/**'
+      - '.github/workflows/deploy-backend-vps.yml'
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: SSH deploy (git pull + rsync + docker)
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          script_stop: true
+          script: |
+            set -euo pipefail
+            REPO="${{ vars.VPS_REPO_DIR }}"
+            BACKEND="${{ vars.VPS_BACKEND_DIR }}"
+            APP="${{ vars.VPS_DOCKER_DIR }}"
+            if [ -z "$REPO" ] || [ -z "$BACKEND" ] || [ -z "$APP" ]; then
+              echo "Missing GitHub Variables: VPS_REPO_DIR, VPS_BACKEND_DIR, VPS_DOCKER_DIR"
+              exit 1
+            fi
+            BRANCH="${{ github.ref_name }}"
+            cd "$REPO"
+            git fetch origin
+            git checkout "$BRANCH"
+            git pull --ff-only "origin/$BRANCH"
+            mkdir -p "$BACKEND"
+            test -f "$BACKEND/.env" && cp -a "$BACKEND/.env" /tmp/.waynoh.env.cicd.bak || true
+            test -f "$BACKEND/service-account.json" && cp -a "$BACKEND/service-account.json" /tmp/.waynoh.sa.cicd.bak || true
+            test -f "$BACKEND/firebase-credentials.json" && cp -a "$BACKEND/firebase-credentials.json" /tmp/.waynoh.fb.cicd.bak || true
+            rsync -a --delete \
+              --exclude='.env' \
+              --exclude='.git' \
+              "$REPO/waynoh-app/backend-api/" "$BACKEND/"
+            mv /tmp/.waynoh.env.cicd.bak "$BACKEND/.env" 2>/dev/null || true
+            mv /tmp/.waynoh.sa.cicd.bak "$BACKEND/service-account.json" 2>/dev/null || true
+            mv /tmp/.waynoh.fb.cicd.bak "$BACKEND/firebase-credentials.json" 2>/dev/null || true
+            cd "$APP"
+            if docker compose version >/dev/null 2>&1; then
+              docker compose build --no-cache api
+              docker compose up -d api
+            else
+              docker-compose build --no-cache api
+              docker-compose up -d api
+            fi
+            curl -sf "http://127.0.0.1:8000/health" | head -c 200 || true

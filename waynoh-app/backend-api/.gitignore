@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+
+# Environment Variables
+.env
+.env.local
+.env.*.local
+.env.production
+
+# Deployment logs
+*.log
+backend.log
+backend_error.log
+
+# FAISS indexes (auto-generated)
+faiss_data/
+
+# Firebase Secrets
+service-account.json
+firebase-credentials.json
+
+# AI Artifacts (Large Files)
+faiss.index
+faiss_index_*
+id_map.pkl
+id_map_*.pkl
+ai_analytics.jsonl
+
+# Editor
+.vscode/
+.idea/
+
+# Meilisearch
+meilisearch.exe
+data.ms/

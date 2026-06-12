@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CADisableMinimumFrameDurationOnPhone</key>
+	<true/>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleDisplayName</key>
+	<string>Lynk</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>Lynk</string>
+	<key>CFBundleIconName</key>
+	<string>AppIcon</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(FLUTTER_BUILD_NAME)</string>
+	<key>CFBundleSignature</key>
+	<string>????</string>
+	<key>CFBundleVersion</key>
+	<string>$(FLUTTER_BUILD_NUMBER)</string>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<false/>
+		<key>UISceneConfigurations</key>
+		<dict>
+			<key>UIWindowSceneSessionRoleApplication</key>
+			<array>
+				<dict>
+					<key>UISceneClassName</key>
+					<string>UIWindowScene</string>
+					<key>UISceneConfigurationName</key>
+					<string>flutter</string>
+					<key>UISceneDelegateClassName</key>
+					<string>$(PRODUCT_MODULE_NAME).SceneDelegate</string>
+					<key>UISceneStoryboardFile</key>
+					<string>Main</string>
+				</dict>
+			</array>
+		</dict>
+	</dict>
+	<key>UIApplicationSupportsIndirectInputEvents</key>
+	<true/>
+	<key>UILaunchStoryboardName</key>
+	<string>LaunchScreen</string>
+	<key>UIMainStoryboardFile</key>
+	<string>Main</string>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+
+	<!-- Google Sign-In: must match REVERSED_CLIENT_ID in GoogleService-Info.plist -->
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>com.googleusercontent.apps.502745706122-o9go8jdbdtlidk0kg315tbrk938ulnek</string>
+			</array>
+		</dict>
+	</array>
+
+	<!-- ── Permission Usage Descriptions (Arabic — required by Apple) ── -->
+	<key>NSCameraUsageDescription</key>
+	<string>نستخدم الكاميرا لتصوير المنتجات والبحث بها بصرياً، وإضافة صور لتقييماتك على المنتجات</string>
+
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>نستخدم مكتبة الصور لاختيار صورة منتج أو إضافة صور لتقييماتك</string>
+
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>نستخدم مكتبة الصور لحفظ صور المنتجات التي تودّ الاحتفاظ بها</string>
+
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>نستخدم موقعك الجغرافي لتحديد عنوان التوصيل بدقة وعرض المتاجر القريبة منك</string>
+
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>نستخدم موقعك لتحديد عنوان التوصيل وعرض المتاجر الأقرب إليك</string>
+
+	<key>NSMicrophoneUsageDescription</key>
+	<string>نستخدم الميكروفون فقط عند تسجيل مقاطع فيديو للمنتجات</string>
+
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+
+</dict>
+</plist>

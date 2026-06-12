@@ -1,0 +1,432 @@
+/* ============================================
+   LYNK Design System — Luxury Edition
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+    /* ─────────────────────────────────────────
+     COLORS — Brand
+     ───────────────────────────────────────── */
+    --color-primary: #202644;
+    --color-primary-dark: #141930;
+    --color-primary-light: #2e3662;
+    --color-primary-alpha: rgba(32, 38, 68, 0.12);
+    --color-primary-alpha-sm: rgba(32, 38, 68, 0.055);
+
+    /* Gold Luxury Accent System */
+    --color-accent: #C9A84C;
+    --color-accent-light: #e0c47a;
+    --color-accent-dark: #a8872d;
+    --color-accent-pale: rgba(201, 168, 76, 0.1);
+    --color-accent-glow: rgba(201, 168, 76, 0.35);
+
+    /* Rose Accent (secondary warmth) */
+    --color-rose: #e8c8b8;
+
+    --color-secondary: #1e293b;
+    --color-secondary-light: #334155;
+
+    /* ─────────────────────────────────────────
+     COLORS — Semantic
+     ───────────────────────────────────────── */
+    --color-success: #059669;
+    --color-success-light: #d1fae5;
+    --color-warning: #d97706;
+    --color-warning-light: #fef3c7;
+    --color-error: #dc2626;
+    --color-error-light: #fee2e2;
+    --color-info: #2563eb;
+    --color-info-light: #dbeafe;
+
+    /* ─────────────────────────────────────────
+     COLORS — Neutral
+     ───────────────────────────────────────── */
+    --color-white: #ffffff;
+    --color-gray-50: #fafafa;
+    --color-gray-100: #f4f4f5;
+    --color-gray-200: #e4e4e7;
+    --color-gray-300: #d1d5db;
+    --color-gray-400: #9ca3af;
+    --color-gray-500: #6b7280;
+    --color-gray-600: #4b5563;
+    --color-gray-700: #374151;
+    --color-gray-800: #1f2937;
+    --color-gray-900: #111827;
+
+    /* ─────────────────────────────────────────
+     COLORS — Text
+     ───────────────────────────────────────── */
+    --text-primary: #111827;
+    --text-secondary: #4b5563;
+    --text-muted: #9ca3af;
+    --text-inverse: #ffffff;
+
+    /* ─────────────────────────────────────────
+     COLORS — Backgrounds
+     ───────────────────────────────────────── */
+    --bg-primary: #ffffff;
+    --bg-secondary: #fafafa;
+    --bg-tertiary: #f4f4f5;
+    --bg-warm: #fdfcfa;
+    --bg-overlay: rgba(17, 24, 39, 0.6);
+    --bg-glass: rgba(255, 255, 255, 0.92);
+    --bg-glass-dark: rgba(20, 25, 48, 0.9);
+
+    /* ─────────────────────────────────────────
+     SPACING
+     ───────────────────────────────────────── */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-10: 40px;
+    --space-12: 48px;
+
+    /* ─────────────────────────────────────────
+     BORDER RADIUS
+     ───────────────────────────────────────── */
+    --radius-xs: 4px;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 20px;
+    --radius-2xl: 24px;
+    --radius-3xl: 32px;
+    --radius-full: 9999px;
+
+    /* ─────────────────────────────────────────
+     PREMIUM SHADOWS
+     ───────────────────────────────────────── */
+    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+    --shadow-md: 0 4px 8px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+    --shadow-lg: 0 10px 24px -4px rgba(0, 0, 0, 0.09), 0 4px 8px -2px rgba(0, 0, 0, 0.04);
+    --shadow-xl: 0 20px 40px -8px rgba(0, 0, 0, 0.12), 0 8px 16px -4px rgba(0, 0, 0, 0.06);
+    --shadow-2xl: 0 32px 64px -12px rgba(0, 0, 0, 0.16), 0 12px 24px -6px rgba(0, 0, 0, 0.08);
+    --shadow-primary: 0 6px 24px rgba(32, 38, 68, 0.3), 0 2px 8px rgba(32, 38, 68, 0.14);
+    --shadow-primary-lg: 0 12px 40px rgba(32, 38, 68, 0.38), 0 4px 12px rgba(32, 38, 68, 0.18);
+    --shadow-gold: 0 4px 20px rgba(201, 168, 76, 0.38);
+    --shadow-gold-lg: 0 8px 32px rgba(201, 168, 76, 0.48);
+    --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+    --shadow-card-hover: 0 16px 40px rgba(0, 0, 0, 0.11), 0 4px 12px rgba(0, 0, 0, 0.06);
+    --shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+
+    /* ─────────────────────────────────────────
+     TYPOGRAPHY
+     ───────────────────────────────────────── */
+    --font-family: 'Cairo', 'Inter', system-ui, -apple-system, sans-serif;
+    --font-size-xs: 0.7rem;
+    --font-size-sm: 0.85rem;
+    --font-size-base: 1rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.25rem;
+    --font-size-2xl: 1.5rem;
+    --font-size-3xl: 1.875rem;
+    --font-size-4xl: 2.25rem;
+    --font-size-5xl: 3rem;
+
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --font-weight-extrabold: 800;
+    --font-weight-black: 900;
+
+    --line-height-tight: 1.25;
+    --line-height-normal: 1.5;
+    --line-height-relaxed: 1.7;
+
+    --letter-spacing-tight: -0.025em;
+    --letter-spacing-normal: 0;
+    --letter-spacing-wide: 0.025em;
+    --letter-spacing-wider: 0.05em;
+    --letter-spacing-widest: 0.1em;
+
+    /* ─────────────────────────────────────────
+     TRANSITIONS & ANIMATIONS
+     ───────────────────────────────────────── */
+    --transition-fast: 120ms ease;
+    --transition-base: 200ms ease;
+    --transition-slow: 350ms ease;
+    --transition-smooth: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: 450ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    --transition-silk: 400ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --transition-all: all 0.3s ease;
+
+    /* ─────────────────────────────────────────
+     Z-INDEX
+     ───────────────────────────────────────── */
+    --z-base: 1;
+    --z-raised: 10;
+    --z-dropdown: 100;
+    --z-sticky: 500;
+    --z-overlay: 800;
+    --z-modal: 1000;
+    --z-popover: 1500;
+    --z-toast: 2000;
+    --z-top: 9999;
+
+    /* ─────────────────────────────────────────
+     LUXURY GRADIENTS
+     ───────────────────────────────────────── */
+    --gradient-primary: linear-gradient(135deg, #202644 0%, #141930 100%);
+    --gradient-primary-rich: linear-gradient(135deg, #202644 0%, #1a1f3a 50%, #141930 100%);
+    --gradient-gold: linear-gradient(135deg, #e0c47a 0%, #C9A84C 50%, #a8872d 100%);
+    --gradient-gold-soft: linear-gradient(135deg, #faf3e0 0%, #f5e6b8 100%);
+    --gradient-hero: linear-gradient(135deg, #0f1220 0%, #202644 45%, #2a3066 100%);
+    --gradient-surface: linear-gradient(180deg, #ffffff 0%, #fafafa 100%);
+    --gradient-luxury: linear-gradient(135deg, #202644 0%, #1a1f3a 40%, #2d2040 100%);
+
+    /* ─────────────────────────────────────────
+     FALLBACK IMAGES
+     ───────────────────────────────────────── */
+    --fallback-logo: url('https://placehold.co/150x150/202644/ffffff?text=Logo');
+    --fallback-product: url('https://placehold.co/400x400/f4f4f5/9ca3af?text=Product');
+    --fallback-banner: url('https://placehold.co/1200x400/202644/ffffff?text=Banner');
+    --fallback-avatar: url('https://placehold.co/100x100/e4e4e7/6b7280?text=User');
+
+    /* ─────────────────────────────────────────
+     ALIASES (Backward Compatibility)
+     ───────────────────────────────────────── */
+    --text-main: var(--text-primary);
+    --text-soft: var(--text-muted);
+    --text-tertiary: var(--color-gray-500);
+    --bg-subtle: var(--bg-secondary);
+    --border-subtle: var(--color-gray-200);
+    --shadow-float: var(--shadow-xl);
+    --shadow-accent: var(--shadow-gold);
+    --primary-gradient: var(--gradient-primary);
+    --accent: var(--color-accent);
+
+    --primary: var(--color-primary);
+    --primary-dark: var(--color-primary-dark);
+    --background: var(--bg-secondary);
+    --surface: var(--bg-primary);
+    --border: var(--color-gray-200);
+    --danger: var(--color-error);
+    --radius: var(--radius-lg);
+    --radius-sm: var(--radius-sm);
+}
+
+/* ============================================
+   GLOBAL BUTTON STYLES
+   ============================================ */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-6);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-bold);
+    font-family: var(--font-family);
+    border-radius: var(--radius-md);
+    border: none;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    text-decoration: none;
+    letter-spacing: var(--letter-spacing-wide);
+}
+
+.btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+/* Primary Button */
+.btn-primary {
+    background: var(--gradient-primary-rich);
+    color: var(--text-inverse);
+    box-shadow: var(--shadow-primary);
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: var(--color-primary-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-primary-lg);
+}
+
+.btn-primary:active:not(:disabled) {
+    transform: scale(0.98);
+    box-shadow: var(--shadow-primary);
+}
+
+/* Secondary Button */
+.btn-secondary {
+    background: var(--color-secondary);
+    color: var(--text-inverse);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background: var(--color-secondary-light);
+    transform: translateY(-1px);
+}
+
+/* Gold Accent Button */
+.btn-accent {
+    background: var(--gradient-gold);
+    color: #1a1208;
+    box-shadow: var(--shadow-gold);
+    font-weight: var(--font-weight-extrabold);
+}
+
+.btn-accent:hover:not(:disabled) {
+    background: var(--color-accent-light);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-gold-lg);
+}
+
+/* Outline Button */
+.btn-outline {
+    background: transparent;
+    color: var(--color-primary);
+    border: 1.5px solid var(--color-primary);
+}
+
+.btn-outline:hover:not(:disabled) {
+    background: var(--color-primary-alpha-sm);
+    transform: translateY(-1px);
+}
+
+/* Ghost Button */
+.btn-ghost {
+    background: transparent;
+    color: var(--text-secondary);
+}
+
+.btn-ghost:hover:not(:disabled) {
+    background: var(--color-gray-100);
+    color: var(--text-primary);
+}
+
+/* Success Button */
+.btn-success {
+    background: var(--color-success);
+    color: var(--text-inverse);
+}
+
+.btn-success:hover:not(:disabled) {
+    background: #047857;
+    transform: translateY(-1px);
+}
+
+/* Danger Button */
+.btn-danger {
+    background: var(--color-error);
+    color: var(--text-inverse);
+}
+
+.btn-danger:hover:not(:disabled) {
+    background: #b91c1c;
+    transform: translateY(-1px);
+}
+
+/* Button Sizes */
+.btn-sm {
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--font-size-xs);
+}
+
+.btn-lg {
+    padding: var(--space-4) var(--space-10);
+    font-size: var(--font-size-base);
+}
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+
+/* Keyframe Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInScale {
+    from { opacity: 0; transform: scale(0.97); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.94); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes shimmer {
+    0%   { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes pulse-soft {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50%       { transform: scale(1.12); opacity: 0.8; }
+}
+
+@keyframes goldGlow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(201, 168, 76, 0); }
+    50%       { box-shadow: 0 0 0 6px rgba(201, 168, 76, 0.2); }
+}
+
+.fade-in     { animation: fadeIn 0.35s ease-out forwards; }
+.fade-in-up  { animation: fadeInUp 0.45s ease-out forwards; }
+.scale-in    { animation: scaleIn 0.3s ease-out forwards; }
+
+/* Loading Shimmer */
+.shimmer {
+    background: linear-gradient(90deg, var(--color-gray-100) 25%, var(--color-gray-200) 50%, var(--color-gray-100) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.6s infinite;
+}
+
+/* Text utilities */
+.text-primary   { color: var(--text-primary); }
+.text-secondary { color: var(--text-secondary); }
+.text-muted     { color: var(--text-muted); }
+.text-success   { color: var(--color-success); }
+.text-error     { color: var(--color-error); }
+.text-accent    { color: var(--color-accent); }
+.text-gold      { color: var(--color-accent); }
+
+/* Glass effect */
+.glass {
+    background: var(--bg-glass);
+    backdrop-filter: blur(20px) saturate(200%);
+    -webkit-backdrop-filter: blur(20px) saturate(200%);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+.glass-dark {
+    background: var(--bg-glass-dark);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Luxury gold rule decoration */
+.gold-rule {
+    display: block;
+    width: 48px;
+    height: 2px;
+    background: var(--gradient-gold);
+    border-radius: var(--radius-full);
+}

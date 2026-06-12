@@ -1,0 +1,116 @@
+.overview-tab-container {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.stats-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+}
+
+.charts-main-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 1.5rem;
+}
+
+.chart-card {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 20px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+}
+
+.chart-card h3 {
+    margin: 0 0 1.5rem 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #334155;
+}
+
+.chart-wrapper {
+    height: 300px;
+    width: 100%;
+}
+
+.bottom-sections-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 1.5rem;
+}
+
+.activity-card, .quick-actions-card {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 20px;
+    border: 1px solid #e2e8f0;
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1.5rem;
+    color: #202644;
+}
+
+.card-header h3 { margin: 0; font-size: 1.1rem; }
+
+.activity-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.activity-list li {
+    padding: 12px 0;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+}
+
+.activity-list li:last-child { border: none; }
+
+.activity-list .time { color: #94a3b8; font-size: 0.8rem; }
+
+.actions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.q-btn {
+    padding: 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #f8fafc;
+    color: #475569;
+    font-weight: 600;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.q-btn:hover { background: #f1f5f9; color: #202644; border-color: #cbd5e1; }
+.q-btn.ai { background: #e0f2fe; color: #0369a1; border: none; }
+.q-btn.red { background: #fee2e2; color: #b91c1c; border: none; }
+
+@media (max-width: 1024px) {
+    .stats-cards-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+    .stats-cards-grid      { grid-template-columns: 1fr; }
+    .charts-main-grid      { grid-template-columns: 1fr; }
+    .bottom-sections-grid  { grid-template-columns: 1fr; }
+    .actions-grid          { grid-template-columns: 1fr; }
+    .chart-wrapper         { height: 220px; }
+}

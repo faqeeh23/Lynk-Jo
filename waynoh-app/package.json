@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "scripts": {
+    "build": "npm run build --prefix client",
+    "deploy:hosting": "npm run build && firebase deploy --only hosting"
+  }
+}

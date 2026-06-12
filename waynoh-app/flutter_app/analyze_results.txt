@@ -1,0 +1,75 @@
+﻿Analyzing flutter_app...                                        
+
+   info - Use 'const' with the constructor to improve performance - lib\features\home\home_screen.dart:63:17 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\home\home_screen.dart:63:43 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\home\home_screen.dart:77:19 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\home\home_screen.dart:77:45 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\home\home_screen.dart:98:19 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\home\home_screen.dart:98:45 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\home\home_screen.dart:122:19 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\home\home_screen.dart:122:45 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\home\home_screen.dart:146:19 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\home\home_screen.dart:146:45 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\home\home_screen.dart:432:11 - prefer_const_constructors
+   info - Use 'const' literals as arguments to constructors of '@immutable' classes - lib\features\home\home_screen.dart:435:23 - prefer_const_literals_to_create_immutables
+   info - Use 'const' with the constructor to improve performance - lib\features\home\home_screen.dart:455:11 - prefer_const_constructors
+   info - Use 'const' literals as arguments to constructors of '@immutable' classes - lib\features\home\home_screen.dart:458:23 - prefer_const_literals_to_create_immutables
+   info - Use 'const' with the constructor to improve performance - lib\features\home\home_screen.dart:729:12 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\home\home_screen.dart:730:14 - prefer_const_constructors
+   info - Use 'const' literals as arguments to constructors of '@immutable' classes - lib\features\home\home_screen.dart:732:19 - prefer_const_literals_to_create_immutables
+   info - Use 'const' with the constructor to improve performance - lib\features\home\home_screen.dart:735:11 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\home\home_screen.dart:737:20 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\home\home_screen.dart:742:11 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\home\home_screen.dart:744:20 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\merchant\merchant_settings_screen.dart:316:35 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\merchant\products\add_product_screen.dart:264:15 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\merchant\products\add_product_screen.dart:301:15 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\merchant\products\add_product_screen.dart:304:15 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\merchant\products\add_product_screen.dart:320:15 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\merchant\products\add_product_screen.dart:335:17 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\merchant\products\edit_product_screen.dart:283:13 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\merchant\products\edit_product_screen.dart:321:13 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\merchant\products\edit_product_screen.dart:337:13 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\merchant\products\edit_product_screen.dart:351:15 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\search\search_screen.dart:388:35 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\search\search_screen.dart:395:35 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\search\search_screen.dart:626:17 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\search\search_screen.dart:649:17 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\search\search_screen.dart:699:17 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\search\search_screen.dart:722:17 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\store\following_stores_screen.dart:140:27 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\store\store_detail_screen.dart:173:31 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\store\store_detail_screen.dart:174:31 - prefer_const_constructors
+   info - Use 'const' literals as arguments to constructors of '@immutable' classes - lib\features\store\store_detail_screen.dart:175:31 - prefer_const_literals_to_create_immutables
+   info - Use 'const' with the constructor to improve performance - lib\features\store\stores_list_screen.dart:333:21 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\store\stores_list_screen.dart:334:19 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\store\stores_list_screen.dart:334:34 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\store\stores_list_screen.dart:360:11 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\visual_search\visual_search_screen.dart:114:27 - prefer_const_constructors
+   info - Use 'const' literals as arguments to constructors of '@immutable' classes - lib\features\visual_search\visual_search_screen.dart:117:27 - prefer_const_literals_to_create_immutables
+   info - Use 'const' with the constructor to improve performance - lib\features\visual_search\visual_search_screen.dart:205:43 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\visual_search\visual_search_screen.dart:207:43 - prefer_const_constructors
+   info - Use 'const' literals as arguments to constructors of '@immutable' classes - lib\features\visual_search\visual_search_screen.dart:208:43 - prefer_const_literals_to_create_immutables
+
+flutter : 50 issues 
+found. (ran in 
+10.8s)
+At line:1 char:1
++ flutter analyze 
+--no-pub 2>&1 | 
+Out-File -FilePath 
+analyze_results.tx 
+...
++ ~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~
+    + CategoryInfo  
+            : NotS  
+  pecified: (50 i   
+ ssues found. (r    
+an in 10.8s):St    
+ring) [], Remot    
+eException
+    + FullyQualifie 
+   dErrorId : Nati  
+  veCommandError
+ 

@@ -1,0 +1,34 @@
+.admin-layout-container {
+    display: flex;
+    min-height: 100vh;
+    background: #f8fafc;
+    direction: rtl;
+    width: 100%;
+}
+
+.admin-main-wrapper {
+    flex: 1;
+    margin-right: 280px; /* Width of desktop sidebar */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    transition: margin-right 0.3s ease;
+    width: calc(100% - 280px);
+}
+
+.admin-page-content {
+    flex: 1;
+    padding: 2rem;
+    overflow-x: hidden;
+}
+
+@media (max-width: 1024px) {
+    .admin-main-wrapper {
+        margin-right: 0;
+        width: 100%;
+    }
+    
+    .admin-page-content {
+        padding: 1rem;
+    }
+}

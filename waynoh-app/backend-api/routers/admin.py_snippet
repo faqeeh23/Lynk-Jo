@@ -1,0 +1,46 @@
+@router.get("/admin/products")
+async def get_admin_products(limit: int = 200, offset: int = 0):
+    """Fetch products for admin dashboard with pagination"""
+    try:
+        products = []
+        # Basic fetch sorted by creation date
+        query = db.collection("products").order_by("created_at", direction=firestore.Query.DESCENDING)
+        
+        if limit:
+            query = query.limit(limit)
+        if offset:
+            query = query.offset(offset)
+            
+        docs = query.stream()
+        for doc in docs:
+            data = doc.to_dict()
+            data["id"] = doc.id
+            # Ensure timestamps are serializable if needed, but usually valid in JSON response if standard types
+            # or rely on FastAPI's encoder. If strictly needed, convert datetime to ISO.
+            if data.get("created_at") and hasattr(data["created_at"], "isoformat"):
+                 data["created_at"] = data["created_at"].isoformat()
+            
+            products.append(data)
+            
+        return {"success": True, "products": products}
+    except Exception as e:
+        print(f"Error fetching admin products: {e}")
+        # Return empty list or error? 500 is better for debugging
+        raise HTTPException(status_code=500, detail=str(e))
+
+@router.delete("/admin/products/{product_id}")
+async def delete_product(product_id: str):
+    """Delete a product by ID"""
+    try:
+        # Delete from Firestore
+        db.collection("products").document(product_id).delete()
+        
+        # Attempt to remove from AI index if loaded
+        if ai_search.faiss_index is not None:
+             # Just a best-effort, rebuilding index is safer for complete cleanup
+             pass
+
+        return {"success": True, "message": "Product deleted successfully"}
+    except Exception as e:
+        print(f"Error deleting product: {e}")
+        raise HTTPException(status_code=500, detail=str(e))

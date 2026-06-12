@@ -1,0 +1,185 @@
+/*
+  Responsive / Mobile-First Utilities and Component Overrides
+  - Mobile-first (small → large)
+  - Fluid typography using clamp()
+  - Touch-friendly targets (44x44 minimum)
+  - Responsive containers, grids and tables
+  - Lightweight overrides for header/navigation to avoid layout breaks
+*/
+
+:root {
+  --color-primary: #202644;
+  --max-container: 1200px;
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --touch-size: 44px;
+  /* Consistent circle sizing (responsive) */
+  --circle-size-xs: clamp(24px, 3.2vw, 32px);
+  --circle-size-sm: clamp(32px, 4.2vw, 44px);
+  --circle-size-md: clamp(40px, 5.2vw, 56px);
+  --circle-size-lg: clamp(56px, 6.5vw, 72px);
+  --circle-touch: 44px; /* minimum touch target */
+}
+
+/*  ---- Base / Utility rules ---- */
+*,*::before,*::after{box-sizing:border-box}
+html{font-family: 'Cairo', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; font-size:clamp(14px,1.6vw,16px); -webkit-text-size-adjust:100%;}
+body{margin:0;color:#0f172a;background:#fff;line-height:1.45}
+
+img,svg,video{max-width:100%;height:auto;display:block}
+
+.container{width:100%;max-width:var(--max-container);margin-left:auto;margin-right:auto;padding-left:1rem;padding-right:1rem}
+.row{display:flex;flex-wrap:wrap;gap:var(--space-md)}
+.col{flex:1 1 0;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:var(--space-md)}
+
+.touch-target{min-width:var(--touch-size);min-height:var(--touch-size);display:inline-flex;align-items:center;justify-content:center;padding:0.25rem;border-radius:8px}
+
+/* ======= Circle utilities ======= */
+/* Use `.circle`, `.circle--sm`, `.circle--md`, `.circle--lg` to get consistent responsive circles */
+.circle,
+.rounded-circle,
+.avatar,
+.icon-circle {
+  border-radius: 50%;
+  aspect-ratio: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.circle--xs { width: var(--circle-size-xs); height: var(--circle-size-xs); min-width: var(--circle-size-xs); min-height: var(--circle-size-xs); }
+.circle--sm { width: var(--circle-size-sm); height: var(--circle-size-sm); min-width: var(--circle-size-sm); min-height: var(--circle-size-sm); }
+.circle--md { width: var(--circle-size-md); height: var(--circle-size-md); min-width: var(--circle-size-md); min-height: var(--circle-size-md); }
+.circle--lg { width: var(--circle-size-lg); height: var(--circle-size-lg); min-width: var(--circle-size-lg); min-height: var(--circle-size-lg); }
+.circle--touch { min-width: var(--circle-touch); min-height: var(--circle-touch); padding: 0; }
+
+/* Make images inside circles fill the container */
+.circle img, .avatar img, .icon-circle img, .rounded-circle img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Apply consistent circular behavior to commonly used components */
+.pill-icon,
+.nav-btn-glass,
+.send-v2-btn,
+.footer__social-link,
+.chat-avatar-img,
+.dev-avatar,
+.store-mini-logo,
+.mobile-menu-toggle,
+.scroll-top-btn,
+.hero-dot {
+  border-radius: 50%;
+  aspect-ratio: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.pill-icon { width: var(--circle-size-md); height: var(--circle-size-md); }
+.nav-btn-glass { width: var(--circle-size-md); height: var(--circle-size-md); }
+.send-v2-btn { width: var(--circle-size-md); height: var(--circle-size-md); }
+.footer__social-link { width: var(--circle-size-sm); height: var(--circle-size-sm); }
+.chat-avatar-img, .dev-avatar, .store-mini-logo { width: var(--circle-size-lg); height: var(--circle-size-lg); }
+.mobile-menu-toggle { width: var(--circle-size-md); height: var(--circle-size-md); }
+.scroll-top-btn { width: var(--circle-size-md); height: var(--circle-size-md); }
+.hero-dot { width: var(--circle-size-xs); height: var(--circle-size-xs); }
+
+@media (max-width: 640px) {
+  /* Slightly smaller circles on small screens to avoid overflow */
+  .pill-icon, .nav-btn-glass, .send-v2-btn, .mobile-menu-toggle, .scroll-top-btn { width: var(--circle-size-sm); height: var(--circle-size-sm); }
+  .chat-avatar-img, .dev-avatar, .store-mini-logo { width: var(--circle-size-md); height: var(--circle-size-md); }
+  .hero-dot { width: calc(var(--circle-size-xs) - 4px); height: calc(var(--circle-size-xs) - 4px); }
+}
+
+/* responsive table wrapper */
+.table-responsive{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.table-responsive table{width:100%;border-collapse:collapse}
+
+/* Form controls - mobile first */
+input[type="text"],input[type="email"],input[type="password"],select,textarea{width:100%;padding:0.6rem 0.75rem;border-radius:10px;border:1px solid #e6e9ef;font-size:1rem;background:#fff;color:#0f172a;box-shadow:none;box-sizing:border-box}
+button, .btn{display:inline-flex;align-items:center;justify-content:center;gap:0.5rem;padding:0.6rem 0.9rem;border-radius:10px;border:none;background:var(--color-primary);color:#fff;font-weight:700;min-height:44px;cursor:pointer}
+
+/* Headings - fluid scale */
+h1{font-size:clamp(1.4rem,4vw,2.4rem);line-height:1.08;margin:0 0 0.5rem}
+h2{font-size:clamp(1.25rem,3vw,1.8rem);margin:0 0 0.5rem}
+h3{font-size:clamp(1.1rem,2.2vw,1.2rem);margin:0 0 0.5rem}
+
+/*  ---- Header / Nav overrides (mobile-first) ---- */
+/* Keep selectors specific enough to override component CSS when imported last */
+.header-root{width:100%;box-shadow:0 2px 10px rgba(16,24,40,0.06)}
+.header-main{display:flex;align-items:center;justify-content:space-between;gap:0.75rem;padding:0.6rem 1rem;width:100%}
+.header-logo-img{height:clamp(28px,5vw,44px);max-height:44px}
+.header-search-wrapper{flex:1 1 100%;order:3}
+.header-search-form{display:flex;align-items:center;width:100%}
+.header-search-input{height:clamp(40px,5vw,48px);font-size:1rem;padding-left:3rem;padding-right:3rem}
+.header-search-btn,.header-menu-toggle,.header-mobile-close,.header-camera-btn{min-width:var(--touch-size);min-height:var(--touch-size);display:inline-flex;align-items:center;justify-content:center}
+.header-search-btn{width:var(--touch-size)}
+.header-icon-item{padding:0.25rem;min-width:var(--touch-size);min-height:var(--touch-size)}
+
+/* Notification / dropdown sizing - use clamp to avoid overflowing small screens */
+.header-notification-dropdown{width:clamp(260px,28vw,360px);left:auto;right:0}
+.header-dropdown-menu{width:clamp(220px,24vw,320px)}
+
+/* Mega menu: keep desktop behavior but make safer widths */
+.header-mega-menu{width:min(96vw,1000px);max-width:100%;right:0;left:auto}
+.header-mega-inner{display:flex;gap:1rem;align-items:stretch}
+.header-mega-sidebar{width:220px}
+.header-mega-content{flex:1;overflow:auto}
+.header-mega-grid{grid-template-columns:repeat( (var(--mega-cols,3)), 1fr )}
+
+/* Mobile drawer width: fluid but bounded */
+.header-mobile-menu{width:min(92vw,360px)}
+
+/* Ensure clickable areas are comfortable on phones */
+.header-mobile-link{padding:0.8rem 0}
+
+/*  ---- Responsive breakpoints ---- */
+/* Small phones up */
+@media (min-width: 480px){
+  .grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  .header-main{padding:0.6rem 1.2rem}
+}
+
+/* Tablet and up */
+@media (min-width: 768px){
+  .header-search-wrapper{flex:1 1 auto;order:2;max-width:700px}
+  .header-icons{order:3}
+  .header-logo-img{height:36px}
+}
+
+/* Desktop: show full nav */
+@media (min-width: 1024px){
+  .header-main{padding:0.8rem 1.5rem}
+  .header-search-wrapper{max-width:700px}
+  .header-nav{display:block}
+  .header-mobile-menu{display:none}
+}
+
+/* Large desktops */
+@media (min-width: 1200px){
+  .container{max-width:var(--max-container)}
+  .header-mega-grid{grid-template-columns:repeat(3,1fr)}
+}
+
+/* Quick override for elements that tend to overflow */
+[class*="-img"] img, .header-mega-item-img img {width:100%;height:auto;object-fit:cover}
+
+/* Utility to hide overflow but allow horizontal scrolling when needed */
+.allow-x-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* Improve focus visibility for accessibility */
+:focus{outline:3px solid rgba(32,38,68,0.12);outline-offset:2px}
+
+/* small tweaks for tables, forms and cards */
+@media (max-width: 640px){
+  .card, .product-card{padding:0.75rem}
+  input,select,textarea,button{font-size:0.95rem}
+}
+
+/* End of responsive.css */

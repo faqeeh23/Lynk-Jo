@@ -1,0 +1,66 @@
+
+@router.post("/orders/{order_id}/cancel")
+async def cancel_order(
+    order_id: str,
+    reason: str,
+    user_id: str = Depends(require_authenticated)
+):
+    """Cancel order and restore stock atomically"""
+    if not user_id:
+        raise HTTPException(status_code=401, detail="Authentication required")
+    
+    try:
+        # Get order
+        order_ref = db.collection("orders").document(order_id)
+        order_doc = order_ref.get()
+        
+        if not order_doc.exists:
+            raise HTTPException(status_code=404, detail="الطلب غير موجود")
+        
+        order_data = order_doc.to_dict()
+        
+        # Verify ownership
+        if order_data.get("buyer_id") != user_id:
+            raise HTTPException(status_code=403, detail="غير مصرح لك بإلغاء هذا الطلب")
+        
+        # Check if cancellation is allowed
+        current_status = order_data.get("status", "")
+        if current_status not in ["pending", "confirmed"]:
+            raise HTTPException(
+                status_code=400,
+                detail=f"لا يمكن إلغاء الطلب في حالة '{current_status}'"
+            )
+        
+        # Use batch write for atomicity
+        batch = db.batch()
+        
+        # 1. Update order status
+        batch.update(order_ref, {
+            "status": "cancelled",
+            "cancellation_reason": reason,
+            "cancelled_at": firestore.SERVER_TIMESTAMP,
+            "updated_at": firestore.SERVER_TIMESTAMP
+        })
+        
+        # 2. Restore stock for all items (CRITICAL: Firestore.Increment is atomic)
+        for item in order_data.get("items", []):
+            product_ref = db.collection("products").document(item["product_id"])
+            # Atomic increment prevents race conditions
+            batch.update(product_ref, {
+                "stock": firestore.Increment(item["quantity"]),
+                "updated_at": firestore.SERVER_TIMESTAMP
+            })
+        
+        # Commit all changes atomically
+        batch.commit()
+        
+        return {
+            "success": True,
+            "message": "تم إلغاء الطلب وإعادة الكميات للمخزون"
+        }
+        
+    except HTTPException:
+        raise
+    except Exception as e:
+        print(f"[ERROR] Cancel order failed: {e}")
+        raise HTTPException(status_code=500, detail="فشل في إلغاء الطلب")

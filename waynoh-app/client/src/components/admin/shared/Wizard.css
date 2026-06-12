@@ -1,0 +1,75 @@
+.wizard-stepper {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 2.5rem;
+    position: relative;
+    padding: 0 1rem;
+}
+
+.step-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    position: relative;
+    z-index: 2;
+    cursor: default;
+}
+
+.step-item.active { cursor: pointer; }
+
+.step-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #f1f5f9;
+    color: #94a3b8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.9rem;
+    border: 2px solid #e2e8f0;
+    transition: all 0.3s ease;
+    margin-bottom: 10px;
+}
+
+.step-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #94a3b8;
+    transition: all 0.3s ease;
+}
+
+.step-line {
+    position: absolute;
+    height: 2px;
+    background: #e2e8f0;
+    width: 100%;
+    top: 18px;
+    right: 50%;
+    z-index: -1;
+}
+
+.step-item:last-child .step-line { display: none; }
+
+/* Active States */
+.step-item.active .step-circle {
+    background: #dcfce7;
+    border-color: #22c55e;
+    color: #166534;
+}
+
+.step-item.active .step-label { color: #166534; }
+.step-item.active .step-line { background: #22c55e; }
+
+/* Current State */
+.step-item.current .step-circle {
+    background: #202644;
+    border-color: #202644;
+    color: #fff;
+    transform: scale(1.1);
+    box-shadow: 0 0 0 4px rgba(32, 38, 68, 0.1);
+}
+
+.step-item.current .step-label { color: #202644; font-weight: 800; }

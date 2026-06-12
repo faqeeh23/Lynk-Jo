@@ -1,0 +1,174 @@
+:root {
+  --primary: #202644;
+  --primary-dark: #35507a;
+  --secondary: #64748b;
+  --background: #f8fafc;
+  --surface: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --border: #e2e8f0;
+  --radius: 12px;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+.store-hours {
+  padding: 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: var(--background);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: var(--text-primary);
+}
+
+.store-hours-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--surface);
+  padding: 1.5rem 2rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 2rem;
+}
+
+.store-hours-title {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.store-hours-back-btn {
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--text-primary);
+  padding: 0.4rem 0.9rem;
+  border-radius: 9999px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.store-hours-back-btn:hover {
+  border-color: #c7d6ec;
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-1px);
+}
+
+.store-hours-header h1 {
+  margin: 0 0 0.4rem;
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.store-hours-header p {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.save-hours-btn {
+  border: none;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 600;
+  padding: 0.6rem 1.2rem;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.save-hours-btn:hover {
+  background: var(--primary-dark);
+}
+
+.store-hours-table {
+  display: grid;
+  gap: 1rem;
+}
+
+.hours-row {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 1rem 1.5rem;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.hours-row.closed {
+  opacity: 0.6;
+}
+
+.day-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.day-name {
+  font-weight: 700;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-secondary);
+}
+
+.time-inputs {
+  display: flex;
+  gap: 1rem;
+}
+
+.time-group {
+  display: grid;
+  gap: 0.3rem;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+.time-group input {
+  padding: 0.4rem 0.6rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .store-hours {
+    padding: 1.2rem;
+  }
+
+  .store-hours-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .store-hours-title {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hours-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .time-inputs {
+    width: 100%;
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,123 @@
+.add-user-page {
+  padding-top: 7.5rem;
+}
+
+.admin-content .add-user-page {
+  padding-top: 0;
+}
+
+.add-user-page__container {
+  display: grid;
+  place-items: center;
+}
+
+.add-user-page__card {
+  width: min(520px, 92vw);
+  background: var(--white-color);
+  border-radius: 1.25rem;
+  padding: 2.5rem 2.25rem;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.add-user-page__eyebrow {
+  color: var(--secondary-color);
+  font-weight: var(--font-semibold);
+  margin-bottom: 0.35rem;
+}
+
+.add-user-page__title {
+  font-size: var(--h1-font-size);
+  margin-bottom: 0.5rem;
+}
+
+.add-user-page__subtitle {
+  color: hsl(230, 12%, 40%);
+  margin-bottom: 2rem;
+}
+
+.add-user-page__form {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.add-user-page__field {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.add-user-page__label {
+  font-weight: var(--font-medium);
+}
+
+.add-user-page__field input,
+.add-user-page__field select {
+  border: 1px solid hsl(230, 30%, 88%);
+  border-radius: 0.75rem;
+  padding: 0.85rem 1rem;
+  font-size: var(--normal-font-size);
+  background: hsl(0, 0%, 100%);
+  transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+.add-user-page__field input:focus,
+.add-user-page__field select:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(61, 89, 236, 0.15);
+}
+
+.add-user-page__field .password-field-wrap .password-field-input {
+  border: 1px solid hsl(230, 30%, 88%);
+  border-radius: 0.75rem;
+  padding: 0.85rem 1rem;
+  padding-inline-end: 2.75rem;
+  font-size: var(--normal-font-size);
+  background: hsl(0, 0%, 100%);
+  transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+.add-user-page__field .password-field-wrap .password-field-input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(61, 89, 236, 0.15);
+}
+
+.add-user-page__submit {
+  border: none;
+  border-radius: 0.85rem;
+  padding: 0.95rem 1rem;
+  background: var(--primary-color);
+  color: var(--white-color);
+  font-weight: var(--font-semibold);
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.add-user-page__submit:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.add-user-page__submit:hover {
+  background: var(--secondary-color);
+  transform: translateY(-1px);
+}
+
+.add-user-page__error {
+  color: #c62828;
+  font-size: var(--small-font-size);
+  text-align: center;
+}
+
+.add-user-page__success {
+  color: #2e7d32;
+  font-size: var(--small-font-size);
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .add-user-page__card {
+    padding: 2rem 1.5rem;
+  }
+}

@@ -1,0 +1,588 @@
+/* ═══════════════════════════════════════════════════════════════════
+   DealsPage — Store Discounts (Web / Desktop Optimized)
+   ═══════════════════════════════════════════════════════════════════ */
+
+.deals-page {
+    min-height: 100vh;
+    background: #fafafa;
+    padding-bottom: 100px;
+    font-family: 'Cairo', 'Inter', system-ui, -apple-system, sans-serif;
+    direction: rtl;
+}
+
+/* ─── Hero Section — Orange Gradient ─── */
+.deals-hero {
+    background: linear-gradient(145deg, #ff6b35 0%, #f7941d 40%, #ffa726 70%, #ffcc80 100%);
+    padding: 3rem 2rem 3rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.deals-hero-bg-shapes {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.hero-circle {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.12;
+    background: #fff;
+}
+
+.hero-circle.c1 {
+    width: 350px;
+    height: 350px;
+    top: -120px;
+    left: -80px;
+}
+
+.hero-circle.c2 {
+    width: 250px;
+    height: 250px;
+    bottom: -80px;
+    right: -50px;
+}
+
+.hero-circle.c3 {
+    width: 120px;
+    height: 120px;
+    top: 30%;
+    right: 25%;
+    opacity: 0.08;
+}
+
+.deals-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* Back Button */
+.deals-back-btn {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.1rem;
+    transition: all 0.2s;
+}
+
+.deals-back-btn:hover {
+    background: rgba(255, 255, 255, 0.35);
+    transform: scale(1.05);
+}
+
+/* Hero Badge */
+.deals-hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    padding: 0.4rem 1.2rem;
+    border-radius: 9999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+}
+
+.deals-hero h1 {
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: #fff;
+    margin: 0 0 0.3rem;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.deals-hero p {
+    color: rgba(255, 255, 255, 0.9);
+    margin: 0 0 1.5rem;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+/* Search Bar */
+.deals-search-wrapper {
+    position: relative;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.deals-search-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    font-size: 0.9rem;
+}
+
+.deals-search-input {
+    width: 100%;
+    padding: 0.85rem 1.2rem 0.85rem 2.8rem;
+    border: none;
+    border-radius: 14px;
+    background: #fff;
+    font-size: 0.95rem;
+    font-family: inherit;
+    color: #1e293b;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    outline: none;
+    transition: box-shadow 0.2s;
+    direction: rtl;
+}
+
+.deals-search-input::placeholder {
+    color: #94a3b8;
+}
+
+.deals-search-input:focus {
+    box-shadow: 0 4px 28px rgba(0, 0, 0, 0.14);
+}
+
+/* ─── Content Area ─── */
+.deals-content {
+    padding: 2rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ─── Deals Grid (Web: 2 columns, Desktop: 3 columns) ─── */
+.deals-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+}
+
+/* ─── Deal Store Card ─── */
+.deal-store-card {
+    background: linear-gradient(145deg, #fff5f5 0%, #ffe8e0 30%, #fce4ec 70%, #fff0f5 100%);
+    border-radius: 20px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    box-shadow: 0 2px 12px rgba(255, 107, 53, 0.08);
+    display: flex;
+    flex-direction: column;
+}
+
+.deal-store-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 35px rgba(255, 107, 53, 0.15);
+}
+
+/* Discount Badge — Circle */
+.deal-discount-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 5;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff6b35, #f44336);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 12px rgba(244, 67, 54, 0.35);
+    animation: badgePop 3s ease-in-out infinite;
+}
+
+.deal-discount-value {
+    color: #fff;
+    font-size: 0.88rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+@keyframes badgePop {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.06);
+    }
+}
+
+/* Card Body — Two columns */
+.deal-card-body {
+    display: flex;
+    align-items: center;
+    padding: 1.5rem;
+    gap: 1rem;
+    flex: 1;
+}
+
+/* Right Side: Store Info */
+.deal-card-right {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+}
+
+.deal-store-logo {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    background: #fff;
+}
+
+.deal-store-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.deal-store-name {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0;
+    line-height: 1.3;
+}
+
+.deal-count-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #64748b;
+}
+
+.deal-count-label svg {
+    color: #ff6b35;
+    font-size: 0.72rem;
+}
+
+/* Price Block */
+.deal-price-block {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+}
+
+.deal-new-price {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: #dc2626;
+}
+
+.deal-new-price small {
+    font-size: 0.72rem;
+    font-weight: 600;
+}
+
+.deal-old-price {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    text-decoration: line-through;
+    font-weight: 500;
+}
+
+/* Left Side: Product Image */
+.deal-card-left {
+    flex-shrink: 0;
+}
+
+.deal-product-image {
+    width: 140px;
+    height: 140px;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.deal-product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.deal-store-card:hover .deal-product-image img {
+    transform: scale(1.05);
+}
+
+/* CTA Button */
+.deal-cta-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: calc(100% - 2.5rem);
+    margin: 0 1.25rem 1.25rem;
+    padding: 0.75rem 1rem;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #ff6b35, #f7941d);
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 3px 12px rgba(255, 107, 53, 0.25);
+}
+
+.deal-cta-btn:hover {
+    background: linear-gradient(135deg, #e65100, #f57c00);
+    box-shadow: 0 5px 20px rgba(255, 107, 53, 0.35);
+    transform: translateY(-1px);
+}
+
+.deal-cta-arrow {
+    font-size: 0.75rem;
+    transition: transform 0.2s;
+}
+
+.deal-cta-btn:hover .deal-cta-arrow {
+    transform: translateX(-4px);
+}
+
+/* ─── Empty State ─── */
+.deals-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 5rem 1.5rem;
+    text-align: center;
+    gap: 0.75rem;
+    grid-column: 1 / -1;
+}
+
+.deals-empty-icon {
+    font-size: 4rem;
+    opacity: 0.5;
+}
+
+.deals-empty h3 {
+    margin: 0;
+    font-size: 1.3rem;
+    color: #1e293b;
+    font-weight: 700;
+}
+
+.deals-empty p {
+    margin: 0;
+    color: #64748b;
+    font-size: 0.95rem;
+}
+
+/* ─── Load More ─── */
+.deals-load-more {
+    display: flex;
+    justify-content: center;
+    padding: 2rem 0;
+    grid-column: 1 / -1;
+}
+
+.deals-load-more-btn {
+    padding: 0.75rem 3rem;
+    border-radius: 12px;
+    border: 2px solid #ff6b35;
+    background: #fff;
+    color: #ff6b35;
+    font-weight: 700;
+    font-size: 1rem;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.deals-load-more-btn:hover:not(:disabled) {
+    background: linear-gradient(135deg, #ff6b35, #f7941d);
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+    transform: translateY(-2px);
+}
+
+.deals-load-more-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ─── Skeleton Cards ─── */
+.deal-card-skeleton {
+    background: linear-gradient(145deg, #fef5f0, #fef0eb);
+    border-radius: 20px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.dcs-right {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.dcs-circle {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(90deg, #f1e8e4 25%, #ece0da 50%, #f1e8e4 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s ease-in-out infinite;
+}
+
+.dcs-line {
+    height: 14px;
+    border-radius: 7px;
+    background: linear-gradient(90deg, #f1e8e4 25%, #ece0da 50%, #f1e8e4 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s ease-in-out infinite;
+}
+
+.dcs-line.w60 {
+    width: 60%;
+}
+
+.dcs-line.w40 {
+    width: 40%;
+}
+
+.dcs-left {
+    flex-shrink: 0;
+}
+
+.dcs-image {
+    width: 140px;
+    height: 140px;
+    border-radius: 16px;
+    background: linear-gradient(90deg, #f1e8e4 25%, #ece0da 50%, #f1e8e4 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: 200% 0;
+    }
+
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+/* ─── Responsive ─── */
+
+/* Large Desktop: 3 columns */
+@media (min-width: 1200px) {
+    .deals-list {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .deals-hero h1 {
+        font-size: 2.8rem;
+    }
+}
+
+/* Tablet: 2 columns (default) */
+@media (max-width: 900px) {
+    .deals-list {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+
+    .deals-content {
+        padding: 1.5rem 1.25rem;
+    }
+
+    .deal-product-image {
+        width: 120px;
+        height: 120px;
+    }
+}
+
+/* Mobile: 1 column */
+@media (max-width: 640px) {
+    .deals-hero {
+        padding: 2rem 1rem 2.5rem;
+    }
+
+    .deals-hero h1 {
+        font-size: 1.6rem;
+    }
+
+    .deals-hero p {
+        font-size: 0.9rem;
+    }
+
+    .deals-content {
+        padding: 1rem 0.75rem;
+    }
+
+    .deals-list {
+        grid-template-columns: 1fr;
+        gap: 0.85rem;
+    }
+
+    .deal-card-body {
+        padding: 1rem;
+        gap: 0.6rem;
+    }
+
+    .deal-product-image {
+        width: 110px;
+        height: 110px;
+        border-radius: 14px;
+    }
+
+    .deal-store-logo {
+        width: 46px;
+        height: 46px;
+    }
+
+    .deal-store-name {
+        font-size: 0.92rem;
+    }
+
+    .deal-discount-badge {
+        width: 42px;
+        height: 42px;
+    }
+
+    .deal-discount-value {
+        font-size: 0.78rem;
+    }
+
+    .deal-cta-btn {
+        font-size: 0.82rem;
+        padding: 0.6rem 0.75rem;
+        width: calc(100% - 1.5rem);
+        margin: 0 0.75rem 0.75rem;
+    }
+
+    .deal-new-price {
+        font-size: 1.1rem;
+    }
+}

@@ -1,0 +1,127 @@
+version: '3.8'
+
+# ─── Networks ─────────────────────────────────────────────────────────────────
+networks:
+  backend:
+    driver: bridge
+
+# ─── Volumes ──────────────────────────────────────────────────────────────────
+volumes:
+  meili_data:
+  faiss_data:
+  redis_data:
+
+# ─── Services ─────────────────────────────────────────────────────────────────
+services:
+
+  # ── Redis (cache + rate-limit storage) ──────────────────────────────────────
+  redis:
+    image: redis:7-alpine
+    container_name: waynoh_redis
+    restart: always
+    command: redis-server --maxmemory 256mb --maxmemory-policy allkeys-lru
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  # ── Meilisearch (full-text search) ──────────────────────────────────────────
+  meilisearch:
+    image: getmeili/meilisearch:v1.6
+    container_name: waynoh_meilisearch
+    restart: always
+    environment:
+      - MEILI_ENV=production
+      - MEILI_MASTER_KEY=${MEILI_MASTER_KEY}
+      - MEILI_NO_ANALYTICS=true
+    ports:
+      - "127.0.0.1:7700:7700"
+    volumes:
+      - meili_data:/meili_data
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:7700/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  # ── AI Service (CLIP + YOLO + FAISS) ────────────────────────────────────────
+  ai-service:
+    build:
+      context: ../ai-service
+      dockerfile: Dockerfile
+    container_name: waynoh_ai
+    restart: always
+    environment:
+      - PORT=8001
+      - CLIP_MODEL_NAME=${CLIP_MODEL_NAME:-ViT-B-32}
+      - CLIP_DEVICE=cpu
+      - YOLO_MODEL_NAME=${YOLO_MODEL_NAME:-yolov8n.pt}
+      - FIREBASE_CREDENTIALS_PATH=/app/firebase-credentials.json
+      - FIREBASE_STORAGE_BUCKET=${FIREBASE_STORAGE_BUCKET}
+    ports:
+      - "127.0.0.1:8001:8001"
+    volumes:
+      - faiss_data:/app/faiss_data
+      - ${FIREBASE_CREDENTIALS_FILE:-./firebase-credentials.json}:/app/firebase-credentials.json:ro
+    networks:
+      - backend
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8001/status"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+
+  # ── Backend API (FastAPI + Gunicorn) ────────────────────────────────────────
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: waynoh_api
+    restart: always
+    environment:
+      - PORT=8000
+      - WORKERS=${API_WORKERS:-4}
+      - ENVIRONMENT=production
+      - REDIS_URL=redis://redis:6379
+      - MEILISEARCH_URL=http://meilisearch:7700
+      - AI_SERVICE_URL=http://ai-service:8001
+      - MEILI_MASTER_KEY=${MEILI_MASTER_KEY}
+      - FIREBASE_CREDENTIALS_PATH=${FIREBASE_CREDENTIALS_PATH}
+      - FIREBASE_STORAGE_BUCKET=${FIREBASE_STORAGE_BUCKET}
+      - CLOUDINARY_CLOUD_NAME=${CLOUDINARY_CLOUD_NAME}
+      - CLOUDINARY_API_KEY=${CLOUDINARY_API_KEY}
+      - CLOUDINARY_API_SECRET=${CLOUDINARY_API_SECRET}
+      - ALLOWED_ORIGINS=${ALLOWED_ORIGINS:-}
+    ports:
+      - "0.0.0.0:8000:8000"
+    volumes:
+      - ${FIREBASE_CREDENTIALS_FILE:-./firebase-credentials.json}:/app/firebase-credentials.json:ro
+    networks:
+      - backend
+    depends_on:
+      redis:
+        condition: service_healthy
+      meilisearch:
+        condition: service_healthy
+      ai-service:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 20s

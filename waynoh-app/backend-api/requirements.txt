@@ -1,0 +1,59 @@
+# Core FastAPI
+fastapi
+uvicorn[standard]
+
+# Firebase
+firebase-admin
+
+# HTTP & Utilities
+requests
+python-multipart
+httpx
+pydantic-settings
+
+# Image Processing
+Pillow
+numpy
+
+# ─── AI/ML dependencies (LEGACY) ────────────────────────────────────────────
+# The main backend no longer performs AI inference — all CLIP / YOLO / FAISS
+# work is now delegated to the separate `ai-service` microservice over HTTP.
+# These lines can be safely removed for a ~2.5 GB smaller Docker image IF
+# you are not using the legacy `services/ai_search.py` or `fix_vectors.py`.
+# Kept here for backward compatibility with legacy scripts.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+torchvision
+faiss-cpu
+open_clip_torch
+ftfy
+regex
+ultralytics
+# ────────────────────────────────────────────────────────────────────────────
+
+# Rate Limiting
+slowapi
+
+# Redis Cache
+redis
+
+# Cloud Storage
+# Image CDN
+cloudinary
+
+# Search Engine
+meilisearch
+
+# Data Processing (Bulk Import)
+pandas
+openpyxl
+
+# NLP / Sentiment Analysis
+transformers
+
+# System Monitoring
+psutil
+
+# Scheduling & Date Utils
+apscheduler>=3.10
+python-dateutil

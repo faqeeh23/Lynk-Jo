@@ -1,0 +1,122 @@
+.visual-search-fab {
+    position: fixed;
+    bottom: 80px;
+    /* Position above the mobile bottom nav bar */
+    left: 20px;
+    /* Move to the left side in RTL */
+    background: linear-gradient(135deg, #202644 0%, #6366f1 100%);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 900;
+    /* Below modals but above content */
+    box-shadow: 0 10px 25px rgba(32, 38, 68, 0.4);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+    font-family: 'Cairo', sans-serif;
+}
+
+.fab-content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+    z-index: 2;
+}
+
+.fab-icon {
+    font-size: 1.4rem;
+}
+
+.fab-text {
+    font-weight: 700;
+    font-size: 0.95rem;
+    white-space: nowrap;
+}
+
+.fab-glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(255, 255, 255, 0.2) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.visual-search-fab:hover {
+    transform: translateY(-5px) scale(1.05); /* Removed translateX */
+    box-shadow: 0 15px 35px rgba(32, 38, 68, 0.5);
+}
+
+.visual-search-fab:hover .fab-glow {
+    opacity: 1;
+}
+
+.visual-search-fab:active {
+    transform: scale(0.95);
+}
+
+/* Pulse animation for noticeability */
+@keyframes fab-pulse {
+    0% {
+        box-shadow: 0 10px 25px rgba(32, 38, 68, 0.4);
+    }
+
+    50% {
+        box-shadow: 0 15px 35px rgba(32, 38, 68, 0.6);
+    }
+
+    100% {
+        box-shadow: 0 10px 25px rgba(32, 38, 68, 0.4);
+    }
+}
+
+.visual-search-fab {
+    animation: fab-pulse 3s infinite ease-in-out;
+}
+
+/* Desktop - position at bottom right */
+@media (min-width: 1025px) {
+    .visual-search-fab {
+        bottom: 40px;
+        left: auto;
+        right: 40px;
+    }
+}
+
+/* Small mobile - adjust size slightly */
+@media (max-width: 768px) {
+    .visual-search-fab {
+        bottom: 80px;
+        padding: 10px 16px;
+    }
+
+    .fab-text {
+        font-size: 0.85rem;
+    }
+
+    .fab-icon {
+        font-size: 1.2rem;
+    }
+}
+
+/* Very small screens */
+@media (max-width: 480px) {
+    .visual-search-fab {
+        bottom: 75px;
+        padding: 8px 14px;
+        left: 15px;
+    }
+
+    .fab-text {
+        font-size: 0.8rem;
+    }
+
+    .fab-icon {
+        font-size: 1.1rem;
+    }
+}

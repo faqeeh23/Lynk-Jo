@@ -1,0 +1,278 @@
+/* ============================================
+   STORE CARD — Luxury Premium Edition
+   ============================================ */
+
+.store-card {
+  background: #ffffff;
+  border: 1px solid var(--color-gray-100);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.32s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.32s cubic-bezier(0.4, 0, 0.2, 1),
+              border-color 0.2s ease;
+  position: relative;
+  height: 100%;
+}
+
+.store-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.11), 0 6px 16px rgba(0, 0, 0, 0.05);
+  border-color: rgba(201, 168, 76, 0.22);
+}
+
+.store-card:active {
+  transform: scale(0.99);
+}
+
+/* === BANNER & AVATAR === */
+.card-banner {
+  height: 120px;
+  position: relative;
+  background-color: var(--color-gray-200);
+  overflow: hidden;
+}
+
+.banner-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s ease;
+}
+
+.store-card:hover .banner-img {
+  transform: scale(1.07);
+}
+
+.banner-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.4) 0%, transparent 55%);
+}
+
+.avatar-container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin-top: -46px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.avatar-wrapper {
+  width: 90px;
+  height: 90px;
+  background: #fff;
+  border-radius: 50%;
+  padding: 3px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1), 0 0 0 3px #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: box-shadow 0.3s ease;
+}
+
+.store-card:hover .avatar-wrapper {
+  box-shadow: 0 6px 24px rgba(201, 168, 76, 0.2), 0 0 0 3px #fff;
+}
+
+.avatar-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: var(--bg-secondary);
+}
+
+/* === CARD CONTENT === */
+.card-content {
+  padding: 12px 18px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  flex-grow: 1;
+}
+
+.store-category {
+  font-size: 0.65rem;
+  font-weight: 800;
+  font-family: var(--font-family);
+  color: var(--color-accent-dark);
+  background: rgba(201, 168, 76, 0.08);
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid rgba(201, 168, 76, 0.15);
+}
+
+.store-name {
+  font-size: 1rem;
+  font-weight: 800;
+  font-family: var(--font-family);
+  color: var(--text-primary);
+  margin: 2px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+.store-location {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-family);
+}
+
+/* === STATUS BADGES === */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 11px;
+  border-radius: var(--radius-full);
+  font-size: 0.7rem;
+  font-weight: 700;
+  font-family: var(--font-family);
+}
+
+.status-badge.open {
+  background: rgba(5, 150, 105, 0.07);
+  color: var(--color-success);
+  border: 1px solid rgba(5, 150, 105, 0.18);
+}
+
+.status-badge.closed {
+  background: var(--color-error-light);
+  color: var(--color-error);
+  border: 1px solid rgba(220, 38, 38, 0.14);
+}
+
+.status-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: currentColor;
+  animation: pulse-soft 2.2s infinite;
+}
+
+.status-badge.closed .status-dot {
+  animation: none;
+}
+
+/* === STATS STRIP === */
+.stats-strip {
+  display: flex;
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--color-gray-100);
+  padding: 9px 0;
+}
+
+.stat-item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-family: var(--font-family);
+  color: var(--text-secondary);
+}
+
+.stat-item:first-child {
+  border-right: 1px solid var(--color-gray-200);
+}
+
+/* === STORE TYPE BADGE === */
+.store-type-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: var(--radius-full);
+  font-size: 0.7rem;
+  font-weight: 700;
+  font-family: var(--font-family);
+  transition: all 0.2s ease;
+}
+
+.store-type-badge.physical {
+  background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);
+  color: #4338ca;
+  border: 1px solid rgba(99, 102, 241, 0.18);
+}
+
+.store-type-badge.online {
+  background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%);
+  color: #be185d;
+  border: 1px solid rgba(236, 72, 153, 0.18);
+}
+
+.store-type-badge svg { flex-shrink: 0; }
+
+/* === DELIVERY & HOURS === */
+.delivery-info {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  font-family: var(--font-family);
+}
+.delivery-info svg { color: var(--color-success); }
+
+.working-hours {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  font-family: var(--font-family);
+}
+
+/* === UNFOLLOW BUTTON === */
+.unfollow-btn {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--color-error);
+  box-shadow: var(--shadow-md);
+  transition: all 0.25s ease;
+}
+.unfollow-btn:hover {
+  background: var(--color-error-light);
+  transform: scale(1.1);
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 640px) {
+  .card-banner { height: 90px; }
+  .avatar-wrapper { width: 70px; height: 70px; }
+  .avatar-container { margin-top: -35px; }
+  .card-content { padding: 8px 12px 12px; gap: 4px; }
+  .store-name { font-size: 0.95rem; flex-wrap: wrap; }
+  .store-category { font-size: 0.6rem; }
+  .status-badge { font-size: 0.66rem; padding: 3px 9px; }
+  .store-type-badge { font-size: 0.66rem; padding: 3px 9px; }
+  .stat-item { font-size: 0.68rem; }
+}

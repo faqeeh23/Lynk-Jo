@@ -1,0 +1,70 @@
+workflows:
+  flutter-ios-release:
+    name: Flutter iOS Release
+    max_build_duration: 120
+    instance_type: mac_mini_m2
+
+    integrations:
+      app_store_connect: LynkKey 
+
+    working_directory: waynoh-app/flutter_app
+
+    environment:
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+      # هنا نضيف التوقيع التلقائي لضمان ربط الشهادة lynk والملف Lynk_App_Store
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.waynoh.app
+
+    scripts:
+      - name: Flutter pub get
+        script: flutter pub get
+      - name: CocoaPods (iOS)
+        script: cd ios && pod install
+      - name: Set up code signing settings on Xcode project
+        script: xcode-project use-profiles --project ios/Runner.xcodeproj
+      - name: Generate ExportOptions for IPA (manual signing / profile name)
+        script: |
+          chmod +x ios/ci_generate_export_options.sh
+          ./ios/ci_generate_export_options.sh com.waynoh.app WTH9M37TSZ
+      - name: Build IPA (App Store)
+        script: |
+          flutter build ipa --release --export-options-plist=ios/ExportOptions-ci.plist
+
+    artifacts:
+      - build/ios/ipa/*.ipa
+
+    publishing:
+      email:
+        recipients:
+          - mohammadaf200477@gmail.com
+        notify:
+          success: true
+          failure: true
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+
+  flutter-android-release:
+    name: Flutter Android Release
+    max_build_duration: 120
+    instance_type: mac_mini_m2
+    working_directory: waynoh-app/flutter_app
+    environment:
+      flutter: stable
+    scripts:
+      - name: Flutter pub get
+        script: flutter pub get
+      - name: Build Android App Bundle
+        script: flutter build appbundle --release
+    artifacts:
+      - build/app/outputs/bundle/**/*.aab
+    publishing:
+      email:
+        recipients:
+          - mohammadaf200477@gmail.com
+        notify:
+          success: true
+          failure: true

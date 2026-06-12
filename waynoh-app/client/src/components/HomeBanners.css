@@ -1,0 +1,327 @@
+/* =============================================
+   HOME BANNERS
+   Mobile  : image on top  +  text block below
+   Desktop : full image    +  text overlay right
+   ============================================= */
+
+/* ── Outer wrapper ── */
+.hb-wrapper {
+  width: calc(100% - 20px);
+  margin: 6px 10px 16px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.10);
+  display: flex;
+  flex-direction: column;   /* mobile: image then text */
+}
+
+@media (min-width: 480px) {
+  .hb-wrapper { width: calc(100% - 24px); margin: 6px 12px 18px; border-radius: 16px; }
+}
+
+@media (min-width: 768px) {
+  .hb-wrapper {
+    width: calc(100% - 48px);
+    margin: 10px 24px 24px;
+    border-radius: 20px;
+    position: relative;
+    display: block;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hb-wrapper {
+    width: calc(100% - 160px);
+    max-width: 900px;
+    margin: 14px auto 28px;
+    border-radius: 22px;
+  }
+}
+
+@media (min-width: 1400px) {
+  .hb-wrapper {
+    width: calc(100% - 200px);
+    max-width: 1000px;
+    border-radius: 24px;
+  }
+}
+
+/* ── Image section ── */
+.hb-img-section {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: #0f1220;
+  flex-shrink: 0;
+}
+
+@media (min-width: 480px)  { .hb-img-section { aspect-ratio: 16 / 8; } }
+@media (min-width: 768px)  { .hb-img-section { aspect-ratio: 16 / 7; } }
+@media (min-width: 1024px) { .hb-img-section { aspect-ratio: 16 / 9; } }
+@media (min-width: 1400px) { .hb-img-section { aspect-ratio: 16 / 9; } }
+
+/* hb-img-bg hidden everywhere */
+.hb-img-bg { display: none; }
+
+/* ── Main image ── */
+.hb-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+  animation: hbFadeIn 0.4s ease;
+}
+
+/* Desktop: show full image without cropping */
+@media (min-width: 1024px) {
+  .hb-img {
+    object-fit: contain;
+  }
+}
+
+@keyframes hbFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ══════════════════════════════════════════════
+   TEXT SECTION  (below image — all screen sizes)
+═══════════════════════════════════════════════ */
+.hb-text-mobile {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  background: #0f1220;
+  direction: rtl;
+  border-top: 2px solid rgba(201, 168, 76, 0.35);
+}
+
+.hb-text-mobile-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 14px 16px 16px;
+  direction: rtl;
+  text-align: right;
+}
+
+/* scale up padding on larger screens */
+@media (min-width: 768px) {
+  .hb-text-mobile-inner { padding: 18px 28px 20px; gap: 8px; }
+}
+@media (min-width: 1024px) {
+  .hb-text-mobile-inner { padding: 20px 36px 24px; gap: 10px; }
+}
+
+/* Gold accent line */
+.hb-text-mobile-inner::before {
+  content: '';
+  display: block;
+  width: 28px;
+  height: 2px;
+  background: linear-gradient(90deg, #C9A84C, #e0c47a);
+  border-radius: 2px;
+  align-self: flex-start;
+  margin-bottom: 2px;
+}
+
+/* ══════════════════════════════════════════════
+   DESKTOP TEXT OVERLAY — hidden on all sizes
+   (text is always shown below the image)
+═══════════════════════════════════════════════ */
+.hb-overlay-desktop { display: none !important; }
+.hb-text-desktop    { display: none !important; }
+.hb-accent-line     { display: none !important; }
+
+/* ── Shared text styles ── */
+.hb-title {
+  color: #f0d678;
+  font-size: 1rem;
+  font-weight: 900;
+  margin: 0;
+  font-family: 'Cairo', sans-serif;
+  line-height: 1.35;
+  text-align: right;
+  width: 100%;
+}
+
+/* Mobile title slightly larger */
+.hb-text-mobile-inner .hb-title { font-size: 1.05rem; }
+
+@media (min-width: 768px)  { .hb-title { font-size: 1.6rem; } }
+@media (min-width: 1024px) { .hb-title { font-size: 1.9rem; } }
+@media (min-width: 1280px) { .hb-title { font-size: 2.1rem; } }
+
+.hb-desc {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.8rem;
+  font-weight: 500;
+  margin: 0;
+  font-family: 'Cairo', sans-serif;
+  text-align: right;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.6;
+  max-width: 260px;
+  align-self: flex-end;
+}
+
+@media (min-width: 768px) { .hb-desc { font-size: 0.88rem; max-width: 300px; } }
+@media (min-width: 1024px) { .hb-desc { font-size: 0.92rem; max-width: 340px; } }
+
+.hb-cta {
+  display: inline-flex;
+  align-items: center;
+  background: linear-gradient(135deg, #e0c47a 0%, #C9A84C 100%);
+  color: #1a1208;
+  padding: 7px 18px;
+  border-radius: 999px;
+  font-weight: 900;
+  font-size: 0.8rem;
+  font-family: 'Cairo', sans-serif;
+  box-shadow: 0 3px 14px rgba(201, 168, 76, 0.45);
+  transition: all 0.22s ease;
+  white-space: nowrap;
+  border: none;
+  cursor: pointer;
+  margin-top: 2px;
+}
+
+.hb-overlay-desktop:hover .hb-cta,
+.hb-text-mobile:hover .hb-cta {
+  background: linear-gradient(135deg, #f5dd8e 0%, #dab85c 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 20px rgba(201, 168, 76, 0.55);
+}
+
+@media (min-width: 768px)  { .hb-cta { font-size: 0.86rem; padding: 8px 22px; } }
+@media (min-width: 1024px) { .hb-cta { font-size: 0.9rem;  padding: 10px 28px; } }
+
+/* ── Full-link (image-only banners) ── */
+.hb-full-link {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+}
+
+/* ── Arrows (tablet+ only) ── */
+.hb-arrow { display: none; }
+
+@media (min-width: 768px) {
+  .hb-arrow {
+    display: flex;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(8px);
+    border: 1.5px solid rgba(255, 255, 255, 0.22);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    color: #fff;
+    cursor: pointer;
+    z-index: 10;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    line-height: 1;
+    transition: all 0.22s ease;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    padding: 0;
+  }
+
+  .hb-arrow:hover {
+    background: rgba(201, 168, 76, 0.9);
+    border-color: #C9A84C;
+    color: #1a1208;
+    transform: translateY(-50%) scale(1.1);
+  }
+
+  .hb-arrow-prev { right: 16px; }
+  .hb-arrow-next { left: 16px; }
+}
+
+/* ── Dots ── */
+.hb-dots {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  z-index: 10;
+}
+
+.hb-dot {
+  /* reset browser button defaults */
+  appearance: none;
+  -webkit-appearance: none;
+  border: none;
+  outline: none;
+  margin: 0;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.45);
+  /* fixed size */
+  display: block;
+  flex-shrink: 0;
+  width: 5px;
+  height: 5px;
+  min-width: 5px;
+  min-height: 5px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hb-dot.active {
+  background: #e0c47a;
+  width: 14px;
+  min-width: 14px;
+  border-radius: 3px;
+  box-shadow: 0 0 5px rgba(201, 168, 76, 0.5);
+}
+
+@media (min-width: 768px) {
+  .hb-dots { bottom: 12px; gap: 5px; }
+  .hb-dot  { width: 6px; height: 6px; min-width: 6px; min-height: 6px; }
+  .hb-dot.active { width: 18px; min-width: 18px; }
+}
+
+/* ── Skeleton ── */
+.hb-skeleton {
+  width: calc(100% - 20px);
+  margin: 6px 10px 16px;
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: #f1f5f9;
+}
+
+@media (min-width: 480px)  { .hb-skeleton { width: calc(100% - 24px); margin: 6px 12px 18px; border-radius: 16px; aspect-ratio: 16 / 8; } }
+@media (min-width: 768px)  { .hb-skeleton { width: calc(100% - 48px); margin: 10px 24px 24px; border-radius: 20px; aspect-ratio: 21 / 8; } }
+@media (min-width: 1024px) { .hb-skeleton { max-width: 1400px; margin: 14px auto 28px; border-radius: 22px; aspect-ratio: 21 / 7; } }
+@media (min-width: 1400px) { .hb-skeleton { max-width: 1520px; border-radius: 24px; } }
+
+.hb-skeleton-pulse {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #e8e8e8 25%, #f0f0f0 50%, #e8e8e8 75%);
+  background-size: 200% 100%;
+  animation: hbShimmer 1.6s infinite;
+}
+
+@keyframes hbShimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}

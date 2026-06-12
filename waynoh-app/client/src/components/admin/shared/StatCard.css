@@ -1,0 +1,83 @@
+.admin-stat-card {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 20px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.admin-stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.stat-icon-wrapper {
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+}
+
+.stat-content {
+    display: flex;
+    flex-direction: column;
+    z-index: 2;
+    text-align: right;
+}
+
+.stat-title {
+    color: #64748b;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.stat-value {
+    color: #1e293b;
+    font-size: 1.75rem;
+    font-weight: 800;
+    margin: 4px 0;
+}
+
+.stat-trend {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 99px;
+    background: rgba(0, 0, 0, 0.05);
+    width: fit-content;
+}
+
+.stat-blob {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    filter: blur(40px);
+    opacity: 0.1;
+    top: -20px;
+    left: -20px;
+    z-index: 1;
+}
+
+/* Color Themes */
+.blue .stat-icon-wrapper { background: #e0e7ff; color: #4338ca; }
+.blue .stat-blob { background: #4338ca; }
+
+.green .stat-icon-wrapper { background: #dcfce7; color: #15803d; }
+.green .stat-blob { background: #15803d; }
+
+.orange .stat-icon-wrapper { background: #fee2e2; color: #b91c1c; }
+.orange .stat-blob { background: #b91c1c; }
+
+.amber .stat-icon-wrapper { background: #fef3c7; color: #b45309; }
+.amber .stat-blob { background: #b45309; }

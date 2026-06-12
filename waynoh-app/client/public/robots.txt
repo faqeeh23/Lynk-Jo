@@ -1,0 +1,19 @@
+# Lynk - لينك
+# https://lynkjo.com
+
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://lynkjo.com/sitemap.xml
+
+# Block admin and private pages
+Disallow: /admin
+Disallow: /store-dashboard
+Disallow: /chat
+
+# Allow all crawlers to access static assets
+Allow: /assets/*
+
+# Crawl delay (be respectful to the server)
+Crawl-delay: 1

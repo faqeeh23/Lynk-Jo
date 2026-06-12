@@ -1,0 +1,100 @@
+name: lynk_app
+description: A new Flutter project for Lynk App.
+publish_to: "none"
+version: 1.0.0+18
+
+environment:
+  sdk: ">=3.0.0 <5.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # State Management
+  flutter_hooks: ^0.21.3+1
+  hooks_riverpod: ^3.3.1
+
+  # Navigation
+  go_router: ^17.1.0
+
+  # Network & Async
+  dio: ^5.3.0
+  cached_network_image: ^3.3.0
+  flutter_cache_manager: ^3.3.1
+
+  # Firebase
+  firebase_core: ^4.5.0
+  cloud_firestore: ^6.1.3
+  firebase_storage: ^13.1.0
+  firebase_auth: ^6.2.0
+  firebase_messaging: ^16.1.2
+  firebase_crashlytics: ^5.0.8
+  firebase_analytics: ^12.1.3
+
+  # Notifications (Local)
+  flutter_local_notifications: ^21.0.0
+
+  # State Management
+  flutter_riverpod: ^3.3.1
+
+  # UI & Assets
+  google_fonts: ^8.0.2
+  heroicons: ^0.11.0
+  flutter_blurhash: ^0.9.1
+  shimmer: ^3.0.0 # For Skeletons
+  carousel_slider: ^5.0.0
+  smooth_page_indicator: ^2.0.1 # Carousel indicators
+  fl_chart: ^1.1.1 # Admin charts
+  flutter_svg: ^2.0.10+1 # SVG Support
+  photo_view: ^0.15.0 # Image zoom and gallery
+
+  # Utils
+  intl: ^0.20.2
+  image_picker: ^1.0.7
+  url_launcher: ^6.2.0
+  shared_preferences: ^2.5.4
+  share_plus: ^12.0.1
+  cross_file: ^0.3.5+1
+  google_sign_in: ^7.2.0
+  path: ^1.9.0
+  uuid: ^4.3.3
+  flutter_secure_storage: ^10.0.0 # Secure JWT token storage
+  hive_flutter: ^1.1.0 # Local caching
+  geolocator: ^14.0.2 # GPS location services
+  flutter_screenutil: ^5.9.3
+  file_picker: ^10.3.10 # Bulk product import
+  in_app_review: ^2.0.9 # App rating prompt
+  app_links: ^7.0.0 # Deep link handling
+  connectivity_plus: ^7.0.0 # F16: Offline Mode - network monitoring
+  pdf: ^3.10.8 # PDF generation for order receipts
+  printing: ^5.12.0 # PDF print/share for order receipts
+  sign_in_with_apple: ^7.0.1
+  crypto: ^3.0.7
+
+  # Clean Architecture
+  fpdart: ^1.1.0            # Either<Failure, T> for repository return types
+  equatable: ^2.0.5         # Value equality for domain entities
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: assets/images/Symbol_logo.png
+  remove_alpha_ios: true
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+    - assets/images/categories/
+    - assets/images/categories/women/
+    - assets/images/categories/men/
+    - assets/images/categories/kids/
+    - assets/icons/

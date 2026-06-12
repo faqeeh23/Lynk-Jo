@@ -1,0 +1,66 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+.env.production
+.env.server
+**/.env.server
+service-account.json
+firebase-credentials.json
+google-services.json
+GoogleService-Info.plist
+.meili_key.txt
+downloaded_keys.json
+meili_keys.json
+*.pem
+*.p12
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+*.egg-info/
+
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+build/
+**/ephemeral/
+
+# Logs & crash dumps
+*.log
+hs_err_pid*
+replay_pid*
+
+# Archives & large artifacts
+*.tar.gz
+faiss.index
+faiss_index_*
+id_map.pkl
+id_map_*.pkl
+faiss_data/
+meilisearch.exe
+data.ms/
+ai_analytics.jsonl
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Firebase local
+.firebase/

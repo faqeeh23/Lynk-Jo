@@ -1,0 +1,396 @@
+.store-form-tab {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 2.5rem;
+    border-radius: 24px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e2e8f0;
+}
+
+.wizard-step-content {
+    min-height: 400px;
+    animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group.full-width {
+    grid-column: span 2;
+}
+
+.form-group label {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: #334155;
+}
+
+.form-group input, .form-group select, .form-group textarea {
+    padding: 12px 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    background: #f8fafc;
+    transition: all 0.2s;
+}
+
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    outline: none;
+    border-color: #202644;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(32, 38, 68, 0.05);
+}
+
+.form-group .password-field-wrap .password-field-input {
+    padding: 12px 16px;
+    padding-inline-end: 3rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    background: #f8fafc;
+    transition: all 0.2s;
+}
+
+.form-group .password-field-wrap .password-field-input:focus {
+    outline: none;
+    border-color: #202644;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(32, 38, 68, 0.05);
+}
+
+.form-group textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* Type Selector */
+.type-selector {
+    display: flex;
+    gap: 1rem;
+}
+
+.type-card {
+    flex: 1;
+    padding: 1.5rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: #f8fafc;
+}
+
+.type-card.active {
+    border-color: #202644;
+    background: #fff;
+    color: #202644;
+}
+
+.type-card span { font-weight: 700; }
+
+/* Cities Grid */
+.cities-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.city-tag {
+    padding: 6px 14px;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 99px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.1s;
+}
+
+.city-tag.active {
+    background: #202644;
+    color: white;
+    border-color: #202644;
+}
+
+/* Package Selector */
+.package-selector {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.pkg-card {
+    padding: 1.5rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 16px;
+    text-align: center;
+    cursor: pointer;
+    position: relative;
+    font-weight: 900;
+    background: #f8fafc;
+}
+
+.pkg-card.active {
+    border-color: #202644;
+    background: #202644;
+    color: #fff;
+}
+
+.pkg-card .check {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    color: #22c55e;
+}
+
+/* Upload Box */
+.upload-box {
+    height: 120px;
+    border: 2px dashed #cbd5e1;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    background: #f8fafc;
+    transition: all 0.2s;
+    color: #64748b;
+}
+
+.upload-box:hover {
+    border-color: #202644;
+    background: #f1f5f9;
+}
+
+.upload-box .file-name {
+    color: #202644;
+    font-weight: 700;
+}
+
+.summary-card {
+    background: #eff6ff;
+    border-radius: 16px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: #1e40af;
+    margin-top: 1rem;
+}
+
+.summary-card h4 { margin: 0 0 4px 0; }
+.summary-card p { margin: 0; font-size: 0.9rem; }
+
+/* Wizard Actions */
+.wizard-actions {
+    margin-top: 3rem;
+    display: flex;
+    justify-content: space-between;
+    padding-top: 1.5rem;
+    border-top: 1px solid #f1f5f9;
+}
+
+.nav-btn {
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.2s;
+}
+
+.nav-btn.prev {
+    background: #f1f5f9;
+    color: #475569;
+    border: none;
+}
+
+.nav-btn.next {
+    background: #202644;
+    color: #fff;
+    border: none;
+    margin-right: auto;
+}
+
+.nav-btn.submit {
+    background: #22c55e;
+    color: #fff;
+    border: none;
+    margin-right: auto;
+}
+
+.nav-btn:hover:not(:disabled) { transform: translateY(-2px); opacity: 0.9; }
+
+/* ── Edit Mode Banner ────────────────────────────────────────────── */
+.edit-mode-banner {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: linear-gradient(135deg, #1e40af 0%, #202644 100%);
+    color: #fff;
+    border-radius: 16px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+}
+
+.edit-mode-banner .edit-icon {
+    font-size: 22px;
+    opacity: 0.9;
+    flex-shrink: 0;
+}
+
+.edit-mode-banner .edit-label {
+    display: block;
+    font-size: 0.75rem;
+    opacity: 0.75;
+    margin-bottom: 2px;
+}
+
+.edit-mode-banner .edit-store-name {
+    display: block;
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.back-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-right: auto;
+    padding: 8px 16px;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 10px;
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.back-btn:hover { background: rgba(255,255,255,0.25); }
+
+/* ── Loading Spinner ─────────────────────────────────────────────── */
+.loading-store-msg {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    min-height: 300px;
+    color: #64748b;
+    font-size: 1rem;
+}
+
+.spinner {
+    width: 36px;
+    height: 36px;
+    border: 3px solid #e2e8f0;
+    border-top-color: #202644;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Required / Optional Labels ─────────────────────────────────── */
+.req      { color: #ef4444; }
+.optional { font-size: 0.78rem; font-weight: 400; color: #94a3b8; }
+.hint     { font-size: 0.8rem; color: #94a3b8; margin-top: 6px; margin-bottom: 0; }
+
+/* ── Current Image Preview ───────────────────────────────────────── */
+.current-image-preview {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    padding: 8px 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+}
+
+.current-image-preview img {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+}
+
+.current-image-preview.wide img {
+    width: 80px;
+    height: 44px;
+    object-fit: cover;
+}
+
+.current-image-preview span {
+    font-size: 0.8rem;
+    color: #64748b;
+}
+
+/* ── Subscription Month Selector ────────────────────────────────── */
+.months-selector {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.month-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 8px;
+    border: 2px solid #e2e8f0;
+    border-radius: 14px;
+    cursor: pointer;
+    background: #f8fafc;
+    transition: all 0.2s;
+    gap: 4px;
+}
+
+.month-card.active {
+    border-color: #202644;
+    background: #202644;
+    color: #fff;
+}
+
+.month-card .months-num  { font-size: 1.5rem; font-weight: 800; line-height: 1; }
+.month-card .months-label { font-size: 0.75rem; opacity: 0.75; }
+
+/* ── Nav Button Submit (Edit mode) ──────────────────────────────── */
+.nav-btn.submit.edit {
+    background: #1e40af;
+}
+
+@media (max-width: 640px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .form-group.full-width { grid-column: span 1; }
+    .package-selector { grid-template-columns: 1fr; }
+    .store-form-tab { padding: 1.5rem; }
+    .months-selector { grid-template-columns: repeat(2, 1fr); }
+    .edit-mode-banner { flex-wrap: wrap; }
+}

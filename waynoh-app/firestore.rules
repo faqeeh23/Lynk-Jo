@@ -1,0 +1,359 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // ==========================================
+    // Helper Functions
+    // ==========================================
+    
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+    
+    function isAdmin() {
+      // Uses Firebase Custom Claims instead of Firestore get()
+      // Set via backend: firebase_auth.set_custom_user_claims(uid, {"admin": true})
+      return isAuthenticated() && 
+             request.auth.token.admin == true;
+    }
+    
+    function isStore() {
+      // Uses Custom Claims: firebase_auth.set_custom_user_claims(uid, {"role": "store"})
+      return isAuthenticated() && 
+             request.auth.token.role == 'store';
+    }
+    
+    function isStoreOwner(storeId) {
+      // Uses Custom Claims: firebase_auth.set_custom_user_claims(uid, {"store_id": "xyz"})
+      return isAuthenticated() && 
+             request.auth.token.store_id == storeId;
+    }
+    
+    // Validate required fields exist
+    function hasRequiredUserFields() {
+      return request.resource.data.keys().hasAll(['uid', 'email', 'position']) &&
+             request.resource.data.position in ['user', 'store', 'admin'];
+    }
+    
+    function hasRequiredStoreFields() {
+      return request.resource.data.keys().hasAll(['name', 'owner_id', 'category']);
+    }
+    
+    function hasRequiredProductFields() {
+      return request.resource.data.keys().hasAll(['name_ar', 'shop_id', 'price']);
+    }
+    
+    // ==========================================
+    // Users Collection
+    // ==========================================
+    match /users/{userId} {
+      // Anyone authenticated can read user profiles
+      allow read: if isAuthenticated();
+      
+      // Users can create their own profile during signup
+      allow create: if isAuthenticated() && 
+                       isOwner(userId) && 
+                       hasRequiredUserFields();
+      
+      // Users can update their own profile, admins can update anyone
+      // Security: Prevent users from changing their own 'position' (role escalation)
+      allow update: if (isOwner(userId) || isAdmin()) &&
+                       hasRequiredUserFields() &&
+                       (isAdmin() || !request.resource.data.diff(resource.data).affectedKeys().hasAny(['position', 'uid', 'email']));
+      
+      // Only admins can delete users
+      allow delete: if isAdmin();
+    }
+    
+    // ==========================================
+    // Stores Collection
+    // ==========================================
+    match /stores/{storeId} {
+      // Public read access for browsing stores
+      allow read: if true;
+      
+      // Store owners and admins can create stores
+      allow create: if (isStore() || isAdmin()) && 
+                       hasRequiredStoreFields() &&
+                       request.resource.data.owner_id == request.auth.uid;
+      
+      // Only store owner or admin can update
+      allow update: if (isStoreOwner(storeId) || isAdmin()) &&
+                       hasRequiredStoreFields();
+      
+      // Only admins can delete stores
+      allow delete: if isAdmin();
+    }
+    
+    // ==========================================
+    // Products Collection
+    // ==========================================
+    match /products/{productId} {
+      // Public read access for browsing products
+      allow read: if true;
+      
+      // Store owners can create products for their stores
+      allow create: if (isStore() || isAdmin()) && 
+                       hasRequiredProductFields() &&
+                       isStoreOwner(request.resource.data.shop_id);
+      
+      // Store owner of the product's store can update
+      allow update: if (isStoreOwner(resource.data.shop_id) || isAdmin()) &&
+                       hasRequiredProductFields();
+
+      // Allow any authenticated user to update favoritesCount (increment/decrement by exactly 1)
+      allow update: if isAuthenticated() &&
+                       request.resource.data.diff(resource.data).affectedKeys().hasOnly(['favoritesCount']) &&
+                       (request.resource.data.favoritesCount == resource.data.favoritesCount + 1 ||
+                        request.resource.data.favoritesCount == resource.data.favoritesCount - 1);
+      
+      // Only admins can delete products
+      allow delete: if isAdmin();
+    }
+    
+    // ==========================================
+    // Followers Collection
+    // ==========================================
+    match /followers/{followId} {
+      // Users can read their own follows
+      allow read: if isAuthenticated() && 
+                     (resource.data.user_id == request.auth.uid || isAdmin());
+      
+      // Users can follow stores (create their own follow records)
+      allow create: if isAuthenticated() && 
+                       request.resource.data.user_id == request.auth.uid &&
+                       request.resource.data.keys().hasAll(['user_id', 'store_id']);
+      
+      // Users can unfollow (delete their own follow records)
+      allow delete: if isAuthenticated() && 
+                       resource.data.user_id == request.auth.uid;
+      
+      // No updates allowed (follow/unfollow only)
+      allow update: if false;
+    }
+    
+    // ==========================================
+    // Favorites Collection
+    // ==========================================
+    match /favorites/{favoriteId} {
+      // Users can read their own favorites
+      allow read: if isAuthenticated() && 
+                     (resource.data.user_id == request.auth.uid || isAdmin());
+      
+      // Users can add favorites
+      allow create: if isAuthenticated() && 
+                       request.resource.data.user_id == request.auth.uid &&
+                       request.resource.data.keys().hasAll(['user_id', 'product_id', 'timestamp']);
+      
+      // Users can remove favorites
+      allow delete: if isAuthenticated() && 
+                       resource.data.user_id == request.auth.uid;
+      
+      // No updates allowed
+      allow update: if false;
+    }
+    
+    // ==========================================
+    // Reviews Collection
+    // ==========================================
+    match /reviews/{reviewId} {
+      // Public read access for reviews
+      allow read: if true;
+      
+      // Authenticated users can create reviews
+      allow create: if isAuthenticated() &&
+                       request.resource.data.user_id == request.auth.uid &&
+                       request.resource.data.keys().hasAll(['user_id', 'store_id', 'rating', 'timestamp']) &&
+                       request.resource.data.rating >= 1 && request.resource.data.rating <= 5;
+      
+      // Users can update their own reviews, admins can update any
+      allow update: if (isOwner(resource.data.user_id) || isAdmin()) &&
+                       request.resource.data.rating >= 1 && request.resource.data.rating <= 5;
+      
+      // Users can delete their own reviews, admins can delete any
+      allow delete: if isOwner(resource.data.user_id) || isAdmin();
+    }
+    
+    // ==========================================
+    // Orders Collection
+    // ==========================================
+    match /orders/{orderId} {
+      // Users can only read their own orders
+      allow read: if isAuthenticated() && 
+                     (resource.data.user_id == request.auth.uid ||
+                      isStoreOwner(resource.data.store_id) ||
+                      isAdmin());
+      
+      // Only backend (Admin SDK) creates orders
+      allow create: if false;
+      
+      // Only backend can update (status changes, etc.)
+      allow update: if false;
+      
+      // Only admins can delete orders
+      allow delete: if isAdmin();
+    }
+    
+    // ==========================================
+    // Notifications Collection
+    // ==========================================
+    match /notifications/{notifId} {
+      // Backend writes notifications with camelCase 'userId' field.
+      // Store owners can also read notifications sent to their store_id
+      // (store_id is set as a Firebase Custom Claim on the owner's token).
+      allow read: if isAuthenticated() && (
+        resource.data.userId == request.auth.uid ||
+        resource.data.user_id == request.auth.uid ||
+        (request.auth.token.store_id != null &&
+          (resource.data.userId == request.auth.token.store_id ||
+           resource.data.user_id == request.auth.token.store_id))
+      );
+      
+      // Only backend (Admin SDK) can create notifications
+      allow create: if false;
+      
+      // Users (or store owners) can mark their own notifications as read.
+      allow update: if isAuthenticated() && (
+        resource.data.userId == request.auth.uid ||
+        resource.data.user_id == request.auth.uid ||
+        (request.auth.token.store_id != null &&
+          (resource.data.userId == request.auth.token.store_id ||
+           resource.data.user_id == request.auth.token.store_id))
+      ) && request.resource.data.diff(resource.data)
+                       .affectedKeys()
+                       .hasOnly(['isRead', 'read', 'read_at']);
+      
+      // Users (or store owners) can delete their own notifications
+      allow delete: if isAuthenticated() && (
+        resource.data.userId == request.auth.uid ||
+        resource.data.user_id == request.auth.uid ||
+        (request.auth.token.store_id != null &&
+          (resource.data.userId == request.auth.token.store_id ||
+           resource.data.user_id == request.auth.token.store_id))
+      );
+    }
+    
+    // ==========================================
+    // Chats Collection
+    // ==========================================
+    // True if participant id is a store document owned by request.auth.uid
+    // (covers merchants without store_id custom claim on the ID token).
+    function participantIdIsOwnedStore(maybeStoreId) {
+      return exists(/databases/$(database)/documents/stores/$(maybeStoreId)) &&
+        (
+          get(/databases/$(database)/documents/stores/$(maybeStoreId)).data.owner_uid == request.auth.uid ||
+          get(/databases/$(database)/documents/stores/$(maybeStoreId)).data.ownerId == request.auth.uid ||
+          get(/databases/$(database)/documents/stores/$(maybeStoreId)).data.owner_id == request.auth.uid ||
+          get(/databases/$(database)/documents/stores/$(maybeStoreId)).data.userId == request.auth.uid
+        );
+    }
+
+    function isOwnedStoreInParticipants(participants) {
+      return (participants.size() > 0 && participantIdIsOwnedStore(participants[0])) ||
+             (participants.size() > 1 && participantIdIsOwnedStore(participants[1])) ||
+             (participants.size() > 2 && participantIdIsOwnedStore(participants[2])) ||
+             (participants.size() > 3 && participantIdIsOwnedStore(participants[3]));
+    }
+
+    // Helper: current user is a chat participant — by uid, custom claim store_id,
+    // or by owning a store whose id appears in participants.
+    function isChatParticipant(participants) {
+      return request.auth.uid in participants ||
+             (request.auth.token.store_id != null &&
+              request.auth.token.store_id in participants) ||
+             isOwnedStoreInParticipants(participants);
+    }
+
+    match /chats/{chatId} {
+      // Participants can read the chat document (including unreadCount, lastMessage)
+      allow read: if isAuthenticated() && (
+        isChatParticipant(resource.data.participants) || isAdmin()
+      );
+      
+      // Backend (Admin SDK) is the primary creator; allow client creation as fallback
+      allow create: if isAuthenticated() && 
+                       isChatParticipant(request.resource.data.participants);
+      
+      // Participants can update chat metadata (unreadCount, typing indicators)
+      allow update: if isAuthenticated() && (
+        isChatParticipant(resource.data.participants) || isAdmin()
+      );
+      
+      // Only admins can delete chats
+      allow delete: if isAdmin();
+
+      // ── Messages subcollection ──────────────────────────────────────────
+      // Messages are written exclusively by the backend (Admin SDK).
+      // Clients only need READ access for the real-time Firestore listener.
+      match /messages/{messageId} {
+        allow read: if isAuthenticated() && (
+          isChatParticipant(
+            get(/databases/$(database)/documents/chats/$(chatId)).data.participants
+          ) || isAdmin()
+        );
+        // All writes go through the backend API → Admin SDK bypasses rules
+        allow write: if false;
+      }
+    }
+    
+    // ==========================================
+    // Admin Logs (Sensitive)
+    // ==========================================
+    match /admin_logs/{logId} {
+      allow read, write: if isAdmin();
+    }
+    
+    // ==========================================
+    // Analytics (Read-only for users, write for system)
+    // ==========================================
+    match /analytics/{docId} {
+      allow read: if isAdmin();
+      allow write: if false;  // Only backend can write via Admin SDK
+    }
+    
+    // ==========================================
+    // Default Deny All
+    // ==========================================
+    match /{document=**} {
+      allow read, write: if false;
+    }
+    
+    // ==========================================
+    // Reset & Verification Codes (Backend only - Admin SDK)
+    // ==========================================
+    match /reset_codes/{email} {
+      // Only backend (Admin SDK) can read/write reset codes.
+      // Client-side access is completely blocked to prevent code enumeration.
+      allow read, write: if false;
+    }
+    
+    match /verification_codes/{email} {
+      // Only backend (Admin SDK) can read/write verification codes.
+      allow read, write: if false;
+    }
+    
+    // ==========================================
+    // Global Coupon Usage Logs (Admin only)
+    // ==========================================
+    match /global_coupon_usage/{docId} {
+      // Only admins can read compensation reports
+      allow read: if isAdmin();
+      // Only backend (Admin SDK) creates usage records
+      allow write: if false;
+    }
+    
+    // ==========================================
+    // Subscriptions (Admin / Backend only)
+    // ==========================================
+    match /subscriptions/{subId} {
+      allow read: if isAuthenticated() && (
+        isAdmin() || isStoreOwner(resource.data.store_id)
+      );
+      allow write: if false; // Only backend via Admin SDK
+    }
+  }
+}

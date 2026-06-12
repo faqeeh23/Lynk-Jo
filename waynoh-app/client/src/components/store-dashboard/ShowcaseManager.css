@@ -1,0 +1,457 @@
+/* ================================================================
+   Showcase Manager — Full Styles
+   ================================================================ */
+
+/* ── Container ──────────────────────────────────────────────── */
+.showcase-manager {
+    animation: sm-fadeup .35s ease;
+}
+
+@keyframes sm-fadeup {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Header ─────────────────────────────────────────────────── */
+.showcase-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+}
+
+.showcase-header h2 {
+    margin: 0 0 4px;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #1e293b;
+}
+
+.add-item-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: linear-gradient(135deg, #202644, #2d3a6b);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: .9rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+    transition: all .2s;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.add-item-btn:hover {
+    background: linear-gradient(135deg, #2d3a6b, #202644);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(32,38,68,.28);
+}
+
+/* ── Controls (Search + Filter) ─────────────────────────────── */
+.showcase-controls {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.search-bar {
+    flex: 1;
+    min-width: 180px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    border: 1.5px solid #e8edf5;
+    border-radius: 10px;
+    padding: 0 14px;
+    transition: border-color .2s;
+}
+
+.search-bar:focus-within { border-color: #6366f1; }
+
+.search-bar input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: .9rem;
+    font-family: 'Cairo', sans-serif;
+    background: transparent;
+    padding: 10px 0;
+    direction: rtl;
+    color: #1e293b;
+}
+
+.search-icon  { color: #94a3b8; flex-shrink: 0; font-size: .9rem; }
+.filter-icon  { color: #94a3b8; flex-shrink: 0; font-size: .9rem; }
+
+.category-filter {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #fff;
+    border: 1.5px solid #e8edf5;
+    border-radius: 10px;
+    padding: 0 14px;
+    transition: border-color .2s;
+}
+
+.category-filter:focus-within { border-color: #6366f1; }
+
+.category-filter select {
+    border: none;
+    outline: none;
+    font-size: .9rem;
+    font-family: 'Cairo', sans-serif;
+    background: transparent;
+    padding: 10px 0;
+    cursor: pointer;
+    direction: rtl;
+    color: #1e293b;
+}
+
+/* ── Empty State ─────────────────────────────────────────────── */
+.empty-state {
+    text-align: center;
+    padding: 56px 24px;
+    background: #fff;
+    border-radius: 16px;
+    border: 2px dashed #e8edf5;
+    margin-top: 8px;
+}
+
+.empty-icon { font-size: 3.5rem; margin-bottom: 14px; display: block; }
+.empty-state h3 { margin: 0 0 8px; font-size: 1.25rem; font-weight: 800; color: #1e293b; }
+.empty-state p  { margin: 0 0 22px; color: #64748b; font-size: .9rem; }
+
+/* ── Modal Overlay ───────────────────────────────────────────── */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .52);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1200;
+    padding: 16px;
+    overflow-y: auto;
+}
+
+.modal-content {
+    background: #fff;
+    border-radius: 18px;
+    width: 100%;
+    max-width: 580px;
+    box-shadow: 0 24px 64px rgba(0,0,0,.22), 0 8px 24px rgba(0,0,0,.10);
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    position: relative;
+    margin: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #e8edf5 transparent;
+}
+
+.slide-up {
+    animation: slideUpModal .28s cubic-bezier(.4,0,.2,1);
+}
+
+@keyframes slideUpModal {
+    from { opacity: 0; transform: translateY(28px) scale(.97); }
+    to   { opacity: 1; transform: translateY(0)    scale(1); }
+}
+
+/* ── Modal Header ────────────────────────────────────────────── */
+.modal-header {
+    position: sticky;
+    top: 0;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 22px;
+    border-bottom: 1px solid #f1f5f9;
+    z-index: 10;
+    border-radius: 18px 18px 0 0;
+}
+
+.modal-header h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #1e293b;
+}
+
+.close-btn {
+    background: #f8fafc;
+    border: 1px solid #e8edf5;
+    border-radius: 8px;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #64748b;
+    font-size: .9rem;
+    transition: all .15s;
+    flex-shrink: 0;
+}
+
+.close-btn:hover { background: #fee2e2; color: #dc2626; border-color: #fca5a5; }
+
+/* ── Modal Form ──────────────────────────────────────────────── */
+.modal-form { direction: rtl; }
+
+.step-content {
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+/* ── Form Groups ─────────────────────────────────────────────── */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-size: .85rem;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid #e8edf5;
+    border-radius: 10px;
+    font-size: .9rem;
+    font-family: 'Cairo', sans-serif;
+    background: #f8fafc;
+    color: #1e293b;
+    outline: none;
+    transition: border-color .2s, background .2s;
+    direction: rtl;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #6366f1;
+    background: #fff;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 80px;
+    line-height: 1.6;
+}
+
+.form-group small { font-size: .78rem; color: #64748b; }
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+@media (max-width: 480px) {
+    .form-row { grid-template-columns: 1fr; }
+}
+
+/* ── Upload Placeholder ──────────────────────────────────────── */
+.upload-label { display: block; cursor: pointer; }
+
+.upload-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 28px 16px;
+    border: 2px dashed #e8edf5;
+    border-radius: 12px;
+    background: #f8fafc;
+    cursor: pointer;
+    color: #94a3b8;
+    transition: border-color .2s, background .2s, color .2s;
+    text-align: center;
+}
+
+.upload-placeholder:hover {
+    border-color: #6366f1;
+    background: #eef2ff;
+    color: #6366f1;
+}
+
+.upload-placeholder span { font-size: .9rem; font-weight: 600; }
+.upload-placeholder small { font-size: .78rem; opacity: .8; }
+
+/* ── Modal Footer ────────────────────────────────────────────── */
+.modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 1px solid #f1f5f9;
+    margin-top: 4px;
+    flex-wrap: wrap;
+}
+
+/* Showcase Manager Container (legacy class kept for safety) */
+.showcase-manager-container {
+    padding: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Grid Layout */
+.items-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+    padding: 20px 0;
+}
+
+/* Card Style */
+.showcase-card {
+    background: #ffffff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    border: 1px solid #f1f5f9;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    height: 100%;
+}
+
+.showcase-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Card Image & Badge */
+.card-image {
+    height: 200px;
+    position: relative;
+    overflow: hidden;
+    background: #f8fafc;
+}
+
+/* Category Badge - Small, Translucent Black, Bottom Right */
+.category-tag {
+    position: absolute;
+    bottom: 10px !important;
+    /* Move to bottom */
+    right: 10px !important;
+    /* Stay right */
+    top: auto !important;
+    /* Reset top */
+    background: rgba(0, 0, 0, 0.7) !important;
+    color: #ffffff !important;
+    padding: 3px 10px !important;
+    border-radius: 8px !important;
+    font-size: 0.65rem !important;
+    font-weight: 700 !important;
+    backdrop-filter: blur(4px);
+    z-index: 5;
+    letter-spacing: 0.5px;
+}
+
+/* Card Details */
+.card-details {
+    padding: 16px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: right;
+}
+
+.card-details h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0;
+    line-height: 1.4;
+}
+
+.price-tag {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #059669;
+    margin: 0;
+}
+
+/* Action Buttons - ALWAYS VISIBLE ROW */
+.card-actions {
+    display: flex !important;
+    flex-direction: row-reverse !important;
+    /* RTL context usually */
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    background: #ffffff;
+    border-top: 1px solid #f1f5f9;
+    gap: 8px;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    position: static !important;
+}
+
+.icon-btn {
+    flex: 1;
+    height: 36px;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 1rem;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Explicit Colors for Always Visible State */
+.icon-btn.edit {
+    background: #e0f2fe !important;
+    color: #0284c7 !important;
+}
+
+.icon-btn.edit:hover {
+    background: #0284c7 !important;
+    color: #ffffff !important;
+}
+
+.icon-btn.delete {
+    background: #fee2e2 !important;
+    color: #dc2626 !important;
+}
+
+.icon-btn.delete:hover {
+    background: #dc2626 !important;
+    color: #ffffff !important;
+}
+
+/* Active Status Button (Eye) handled inline but we refine hover */
+.icon-btn:not(.edit):not(.delete):hover {
+    filter: brightness(0.9);
+}

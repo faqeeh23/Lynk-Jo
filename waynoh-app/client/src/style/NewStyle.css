@@ -1,0 +1,391 @@
+/* =========================================
+   🌍 GLOBAL DESIGN SYSTEM (NEO-MINIMALIST 2026)
+   ========================================= */
+
+/* 1. GOOGLE FONTS IMPORT */
+/* Font is loaded globally from index.html */
+
+/* 2. DESIGN TOKENS & VARIABLES */
+:root {
+    /* --- Palette: Airy & Trustworthy --- */
+    --bg-main: #ffffff;
+    --bg-subtle: #f8fafc;
+    /* Cool Gray 50 */
+    --bg-surface: #ffffff;
+
+    /* --- Brand Colors (Updated to #202644) --- */
+    --primary: #202644;
+    --primary-dark: #355685;
+    /* Darker shade of #202644 */
+    --primary-gradient: linear-gradient(135deg, #202644 0%, #355685 100%);
+    --primary-glow: 0 4px 20px rgba(32, 38, 68, 0.4);
+
+    --secondary: hsl(21, 94%, 56%);
+    /* Original Orange/Red */
+    --accent: #0f172a;
+    /* Dark Slate */
+
+    /* --- Typography Colors --- */
+    --text-main: #1e293b;
+    /* Slate 800 - Softer than black */
+    --text-secondary: #64748b;
+    /* Slate 500 */
+    --text-tertiary: #94a3b8;
+    /* Slate 400 */
+    --text-inverse: #ffffff;
+
+    /* --- Borders & Shadows --- */
+    --border-subtle: #e2e8f0;
+    /* Slate 200 */
+    --border-focus: #3b82f6;
+
+    /* Super Soft Diffused Shadows */
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.02);
+    --shadow-md: 0 10px 30px -10px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 20px 40px -12px rgba(0, 0, 0, 0.1);
+    --shadow-float: 0 30px 60px -15px rgba(0, 0, 0, 0.12);
+
+    /* --- Radius & Spacing --- */
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-full: 9999px;
+    /* Pill Shape */
+
+    /* --- Effects --- */
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.5);
+    --backdrop-blur: blur(12px);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Dark Theme Removed per user request */
+
+/* 3. RESET & BASE STYLES */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Cairo', 'Inter', sans-serif;
+    background-color: var(--bg-main);
+    background-image: radial-gradient(circle at top right, var(--bg-subtle) 0%, transparent 40%);
+    color: var(--text-main);
+    line-height: 1.6;
+    direction: rtl;
+    /* Arabic First */
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    /* Smooth Theme Transition */
+}
+
+/* --- Custom Scrollbar --- */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* 4. TYPOGRAPHY */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: var(--text-main);
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+}
+
+h2 {
+    font-size: clamp(1.5rem, 4vw, 2.25rem);
+}
+
+h3 {
+    font-size: 1.5rem;
+}
+
+p {
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: var(--transition-smooth);
+}
+
+/* 5. COMPONENTS & UI ELEMENTS */
+
+/* --- Buttons: Pill Shaped & Interactive --- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius-full);
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    border: none;
+    outline: none;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary {
+    background: var(--primary-gradient);
+    color: #ffffff;
+    box-shadow: 0 4px 15px rgba(32, 38, 68, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(32, 38, 68, 0.5);
+}
+
+.btn-primary:active {
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background: var(--bg-surface);
+    color: var(--text-main);
+    border: 1px solid var(--border-subtle);
+}
+
+.btn-secondary:hover {
+    background: var(--bg-subtle);
+    border-color: #cbd5e1;
+    transform: translateY(-2px);
+}
+
+/* --- Inputs: Clean & Glowing --- */
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-surface);
+    color: #64748b;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: var(--transition-smooth);
+    outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(32, 38, 68, 0.1);
+}
+
+/* Override browser autofill background */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 30px white inset !important;
+    box-shadow: 0 0 0 30px white inset !important;
+    background-color: white !important;
+    -webkit-text-fill-color: #64748b !important;
+    color: #64748b !important;
+}
+
+/* Placeholder styling - visible gray */
+input::placeholder,
+textarea::placeholder {
+    color: #94a3b8 !important;
+    opacity: 1 !important;
+}
+
+/* --- Cards & Containers --- */
+.card,
+.container-box {
+    background: var(--bg-surface);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    box-shadow: var(--shadow-md);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    transition: var(--transition-smooth);
+}
+
+.card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-5px);
+}
+
+/* --- Glassmorphism Header --- */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: var(--backdrop-blur);
+    -webkit-backdrop-filter: var(--backdrop-blur);
+    border-bottom: 1px solid rgba(226, 232, 240, 0.6);
+    padding: 1rem 0;
+    transition: var(--transition-smooth);
+}
+
+.header.scrolled {
+    box-shadow: var(--shadow-sm);
+    padding: 0.75rem 0;
+}
+
+/* 6. LAYOUT UTILITIES */
+.container {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+.grid-auto {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.flex-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* 7. LEGACY CLASS SUPPORT (For compatibility with existing markup) */
+.section {
+    padding: 4rem 0;
+}
+
+.section__title {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    color: var(--text-main);
+}
+
+.section__title span {
+    color: var(--primary);
+}
+
+.nav__list {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+}
+
+.nav__logo {
+    font-weight: 800;
+    font-size: 1.5rem;
+    color: var(--primary);
+}
+
+.nav__link:hover {
+    color: var(--primary);
+    transform: translateX(-5px);
+    display: inline-block;
+}
+
+/* 8. MOBILE RESPONSIVENESS */
+@media (max-width: 768px) {
+    :root {
+        --h1-font-size: 2.5rem;
+    }
+
+    .header {
+        padding: 0.75rem 0;
+    }
+
+    .nav__menu {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        background: var(--bg-surface);
+        box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.05);
+        padding: 1rem;
+        z-index: 999;
+        border-top-left-radius: var(--radius-lg);
+        border-top-right-radius: var(--radius-lg);
+        display: none;
+        /* Toggle via JS usually, or keep existing behavior */
+    }
+
+    /* Keep specific mobile navigation overrides if needed */
+    .grid-auto {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 9. ANIMATIONS */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+}
+
+/* Enable Notifications button (small) */
+.enable-notifications-btn {
+    padding: 6px 10px;
+    border-radius: 10px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.header-enable-notifs {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-inline-start: 8px;
+    margin-inline-end: 8px;
+}

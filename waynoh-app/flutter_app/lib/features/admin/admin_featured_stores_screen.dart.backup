@@ -1,0 +1,657 @@
+// lib/features/admin/admin_featured_stores_screen.dart
+// Admin screen for managing featured stores
+
+import 'package:flutter/material.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:heroicons/heroicons.dart';
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:intl/intl.dart';
+import '../../core/models/admin_store_model.dart';
+import '../../core/theme/app_colors.dart';
+import 'providers/featured_stores_provider.dart';
+
+class AdminFeaturedStoresScreen extends ConsumerWidget {
+  const AdminFeaturedStoresScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return DefaultTabController(
+      length: 2,
+      child: Directionality(
+        textDirection: TextDirection.rtl,
+        child: Scaffold(
+          appBar: AppBar(
+            title: Text(
+              'إدارة المتاجر المميزة',
+              style: GoogleFonts.cairo(
+                fontSize: 20,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            backgroundColor: AppColors.primaryColor,
+            foregroundColor: Colors.white,
+            bottom: TabBar(
+              labelColor: Colors.white,
+              unselectedLabelColor: Colors.white70,
+              indicatorColor: AppColors.goldAccent,
+              labelStyle: GoogleFonts.cairo(fontWeight: FontWeight.w600),
+              tabs: const [
+                Tab(text: 'المتاجر المميزة'),
+                Tab(text: 'كل المتاجر'),
+              ],
+            ),
+          ),
+          body: const TabBarView(
+            children: [
+              _FeaturedStoresTab(),
+              _AllStoresTab(),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// FEATURED STORES TAB
+// ═══════════════════════════════════════════════════════════════════════
+
+class _FeaturedStoresTab extends ConsumerWidget {
+  const _FeaturedStoresTab();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final storesAsync = ref.watch(featuredStoresProvider);
+
+    return storesAsync.when(
+      data: (stores) {
+        if (stores.isEmpty) {
+          return Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const HeroIcon(
+                  HeroIcons.star,
+                  size: 80,
+                  color: Colors.grey,
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  'لا توجد متاجر مميزة حالياً',
+                  style: GoogleFonts.cairo(
+                    fontSize: 18,
+                    color: Colors.grey,
+                  ),
+                ),
+              ],
+            ),
+          );
+        }
+
+        return ListView.builder(
+          padding: const EdgeInsets.all(16),
+          itemCount: stores.length,
+          itemBuilder: (context, index) {
+            return _FeaturedStoreCard(store: stores[index]);
+          },
+        );
+      },
+      loading: () => const Center(child: CircularProgressIndicator()),
+      error: (error, stack) => Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Icon(Icons.error_outline, size: 60, color: Colors.red),
+            const SizedBox(height: 16),
+            Text(
+              'حدث خطأ في تحميل المتاجر',
+              style: GoogleFonts.cairo(color: Colors.red),
+            ),
+            TextButton(
+              onPressed: () => ref.refresh(featuredStoresProvider),
+              child: Text('إعادة المحاولة', style: GoogleFonts.cairo()),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// ALL STORES TAB
+// ═══════════════════════════════════════════════════════════════════════
+
+class _AllStoresTab extends ConsumerWidget {
+  const _AllStoresTab();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final storesAsync = ref.watch(allStoresProvider);
+
+    return storesAsync.when(
+      data: (stores) {
+        if (stores.isEmpty) {
+          return Center(
+            child: Text(
+              'لا توجد متاجر',
+              style: GoogleFonts.cairo(fontSize: 18, color: Colors.grey),
+            ),
+          );
+        }
+
+        return ListView.builder(
+          padding: const EdgeInsets.all(16),
+          itemCount: stores.length,
+          itemBuilder: (context, index) {
+            return _AllStoreCard(store: stores[index]);
+          },
+        );
+      },
+      loading: () => const Center(child: CircularProgressIndicator()),
+      error: (error, stack) => Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Icon(Icons.error_outline, size: 60, color: Colors.red),
+            const SizedBox(height: 16),
+            Text(
+              'حدث خطأ في تحميل المتاجر',
+              style: GoogleFonts.cairo(color: Colors.red),
+            ),
+            TextButton(
+              onPressed: () => ref.refresh(allStoresProvider),
+              child: Text('إعادة المحاولة', style: GoogleFonts.cairo()),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// FEATURED STORE CARD
+// ═══════════════════════════════════════════════════════════════════════
+
+class _FeaturedStoreCard extends ConsumerWidget {
+  final AdminStore store;
+
+  const _FeaturedStoreCard({required this.store});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final isExpired = store.isExpired;
+
+    return Card(
+      margin: const EdgeInsets.only(bottom: 16),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Row(
+          children: [
+            // Logo
+            Container(
+              width: 60,
+              height: 60,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: Colors.grey.shade300),
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(12),
+                child: store.logoUrl != null
+                    ? CachedNetworkImage(
+                        imageUrl: store.logoUrl!,
+                        fit: BoxFit.cover,
+                        placeholder: (context, url) => const Center(
+                          child: CircularProgressIndicator(),
+                        ),
+                        errorWidget: (context, url, error) => const Icon(
+                          Icons.store,
+                          size: 30,
+                          color: Colors.grey,
+                        ),
+                      )
+                    : const Icon(Icons.store, size: 30, color: Colors.grey),
+              ),
+            ),
+            const SizedBox(width: 12),
+
+            // Store Info
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    store.name,
+                    style: GoogleFonts.cairo(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Row(
+                    children: [
+                      // Status Badge
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 4,
+                        ),
+                        decoration: BoxDecoration(
+                          color: isExpired
+                              ? Colors.red.shade50
+                              : Colors.green.shade50,
+                          borderRadius: BorderRadius.circular(6),
+                        ),
+                        child: Text(
+                          isExpired ? 'منتهي' : 'نشط',
+                          style: GoogleFonts.cairo(
+                            fontSize: 12,
+                            color: isExpired ? Colors.red : Colors.green,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      // Expiry Date
+                      if (store.featuredExpiry != null)
+                        Text(
+                          _formatExpiryDate(store.featuredExpiry!),
+                          style: GoogleFonts.cairo(
+                            fontSize: 12,
+                            color: Colors.grey.shade600,
+                          ),
+                        ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+
+            // Action Button
+            IconButton(
+              onPressed: () => _showUnfeatureDialog(context, ref),
+              icon: HeroIcon(
+                isExpired ? HeroIcons.arrowPath : HeroIcons.xMark,
+                color: isExpired ? Colors.orange : Colors.red,
+              ),
+              tooltip: isExpired ? 'تجديد' : 'إلغاء الميزة',
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  String _formatExpiryDate(String isoDate) {
+    try {
+      final date = DateTime.parse(isoDate);
+      final now = DateTime.now();
+      final diff = date.difference(now).inDays;
+
+      if (diff < 0) {
+        return 'انتهى منذ ${-diff} يوم';
+      } else if (diff == 0) {
+        return 'ينتهي اليوم';
+      } else {
+        return 'ينتهي بعد $diff يوم';
+      }
+    } catch (e) {
+      return isoDate;
+    }
+  }
+
+  Future<void> _showUnfeatureDialog(BuildContext context, WidgetRef ref) async {
+    if (store.isExpired) {
+      // Show renew dialog
+      await _showFeatureDialog(context, ref, store.id, store.name);
+    } else {
+      // Show unfeature confirmation
+      final confirm = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: Text(
+            'إلغاء الميزة',
+            style: GoogleFonts.cairo(fontWeight: FontWeight.w700),
+          ),
+          content: Text(
+            'هل أنت متأكد من إلغاء ميزة "${store.name}"؟',
+            style: GoogleFonts.cairo(),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: Text('إلغاء', style: GoogleFonts.cairo()),
+            ),
+            ElevatedButton(
+              onPressed: () => Navigator.pop(context, true),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.red,
+                foregroundColor: Colors.white,
+              ),
+              child: Text('تأكيد', style: GoogleFonts.cairo()),
+            ),
+          ],
+        ),
+      );
+
+      if (confirm == true && context.mounted) {
+        try {
+          await ref
+              .read(featuredStoresNotifierProvider.notifier)
+              .unfeatureStore(store.id);
+
+          if (context.mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(
+                  '✓ تم إلغاء ميزة المتجر بنجاح',
+                  style: GoogleFonts.cairo(),
+                ),
+                backgroundColor: Colors.green,
+              ),
+            );
+          }
+        } catch (e) {
+          if (context.mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(
+                  'حدث خطأ: $e',
+                  style: GoogleFonts.cairo(),
+                ),
+                backgroundColor: Colors.red,
+              ),
+            );
+          }
+        }
+      }
+    }
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// ALL STORE CARD
+// ═══════════════════════════════════════════════════════════════════════
+
+class _AllStoreCard extends ConsumerWidget {
+  final AdminStore store;
+
+  const _AllStoreCard({required this.store});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return Card(
+      margin: const EdgeInsets.only(bottom: 16),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Row(
+          children: [
+            // Logo
+            Container(
+              width: 60,
+              height: 60,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: Colors.grey.shade300),
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(12),
+                child: store.logoUrl != null
+                    ? CachedNetworkImage(
+                        imageUrl: store.logoUrl!,
+                        fit: BoxFit.cover,
+                        placeholder: (context, url) => const Center(
+                          child: CircularProgressIndicator(),
+                        ),
+                        errorWidget: (context, url, error) => const Icon(
+                          Icons.store,
+                          size: 30,
+                          color: Colors.grey,
+                        ),
+                      )
+                    : const Icon(Icons.store, size: 30, color: Colors.grey),
+              ),
+            ),
+            const SizedBox(width: 12),
+
+            // Store Info
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    store.name,
+                    style: GoogleFonts.cairo(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  if (store.location != null) ...[
+                    const SizedBox(height: 4),
+                    Text(
+                      store.location!,
+                      style: GoogleFonts.cairo(
+                        fontSize: 12,
+                        color: Colors.grey.shade600,
+                      ),
+                    ),
+                  ],
+                  if (store.isFeatured && !store.isExpired) ...[
+                    const SizedBox(height: 4),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 4,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColors.goldAccent.withValues(alpha: 0.1),
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const HeroIcon(
+                            HeroIcons.star,
+                            size: 12,
+                            color: AppColors.goldAccent,
+                          ),
+                          const SizedBox(width: 4),
+                          Text(
+                            'مميز حالياً',
+                            style: GoogleFonts.cairo(
+                              fontSize: 11,
+                              color: AppColors.goldAccent,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+
+            // Action Button
+            if (!store.isFeatured || store.isExpired)
+              ElevatedButton.icon(
+                onPressed: () =>
+                    _showFeatureDialog(context, ref, store.id, store.name),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppColors.goldAccent,
+                  foregroundColor: Colors.white,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                ),
+                icon: const HeroIcon(
+                  HeroIcons.star,
+                  size: 16,
+                  color: Colors.white,
+                ),
+                label: Text(
+                  'جعل مميز',
+                  style: GoogleFonts.cairo(fontWeight: FontWeight.w600),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// FEATURE STORE DIALOG
+// ═══════════════════════════════════════════════════════════════════════
+
+Future<void> _showFeatureDialog(
+  BuildContext context,
+  WidgetRef ref,
+  String storeId,
+  String storeName,
+) async {
+  int selectedDays = 30;
+  final durations = [7, 15, 30, 60, 90];
+
+  final result = await showDialog<int>(
+    context: context,
+    builder: (context) => StatefulBuilder(
+      builder: (context, setState) {
+        final expiryDate = DateTime.now().add(Duration(days: selectedDays));
+        final formattedDate = DateFormat('yyyy-MM-dd').format(expiryDate);
+
+        return AlertDialog(
+          title: Text(
+            'جعل المتجر مميز',
+            style: GoogleFonts.cairo(fontWeight: FontWeight.w700),
+          ),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'المتجر: $storeName',
+                style: GoogleFonts.cairo(fontWeight: FontWeight.w600),
+              ),
+              const SizedBox(height: 16),
+              Text(
+                'مدة الاشتراك:',
+                style: GoogleFonts.cairo(fontSize: 14),
+              ),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 8,
+                children: durations.map((days) {
+                  final isSelected = selectedDays == days;
+                  return ChoiceChip(
+                    label: Text(
+                      '$days يوم',
+                      style: GoogleFonts.cairo(
+                        color: isSelected ? Colors.white : Colors.black87,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    selected: isSelected,
+                    onSelected: (selected) {
+                      if (selected) {
+                        setState(() => selectedDays = days);
+                      }
+                    },
+                    selectedColor: AppColors.goldAccent,
+                    backgroundColor: Colors.grey.shade200,
+                  );
+                }).toList(),
+              ),
+              const SizedBox(height: 16),
+              Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: AppColors.goldAccent.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(8),
+                  border: Border.all(
+                    color: AppColors.goldAccent.withValues(alpha: 0.3),
+                  ),
+                ),
+                child: Row(
+                  children: [
+                    const HeroIcon(
+                      HeroIcons.calendar,
+                      size: 20,
+                      color: AppColors.goldAccent,
+                    ),
+                    const SizedBox(width: 8),
+                    Text(
+                      'ينتهي في: $formattedDate',
+                      style: GoogleFonts.cairo(
+                        fontSize: 13,
+                        color: AppColors.goldAccent,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: Text('إلغاء', style: GoogleFonts.cairo()),
+            ),
+            ElevatedButton(
+              onPressed: () => Navigator.pop(context, selectedDays),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppColors.goldAccent,
+                foregroundColor: Colors.white,
+              ),
+              child: Text('تأكيد', style: GoogleFonts.cairo()),
+            ),
+          ],
+        );
+      },
+    ),
+  );
+
+  if (result != null && context.mounted) {
+    try {
+      await ref
+          .read(featuredStoresNotifierProvider.notifier)
+          .featureStore(storeId, result);
+
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              '✓ تم جعل المتجر مميز لمدة $result يوم',
+              style: GoogleFonts.cairo(),
+            ),
+            backgroundColor: Colors.green,
+          ),
+        );
+      }
+    } catch (e) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              'حدث خطأ: $e',
+              style: GoogleFonts.cairo(),
+            ),
+            backgroundColor: Colors.red,
+          ),
+        );
+      }
+    }
+  }
+}

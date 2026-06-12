@@ -1,0 +1,15 @@
+Store release checklist (manual — not enforced by code)
+
+Apple App Store Connect
+- Privacy Nutrition Labels: match actual data collection (account, location if used, analytics, crash data, Firebase).
+- Export compliance: ITSAppUsesNonExemptEncryption is set in Info.plist when using standard TLS only.
+- Screenshots, description, support URL, and privacy policy URL as required by Apple.
+
+Google Play Console
+- Data safety form: disclose location, personal info, financial info if applicable, Firebase/analytics/crash reporting, and message types.
+- Content rating questionnaire completed.
+- If using App Links for https://lynk.app, host assetlinks.json on the domain.
+
+Firebase / Apple (iOS bundle com.waynoh.app)
+- After registering the iOS app in Firebase, replace ios/Runner/GoogleService-Info.plist and sync lib/firebase_options.dart ios block if GOOGLE_APP_ID or API keys change.
+- Xcode: Signing, Push Notifications, Sign in with Apple, and APNs key in Firebase for FCM.
